@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
           {/* Column 1: Brand & Commitment */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block group" aria-label="Toter Packers and Movers Home">
+            <Link to="/" className="inline-block group" aria-label="Shiftora Logistics Home">
               <Logo size="md" theme="dark" />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">

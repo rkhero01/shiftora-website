@@ -26,7 +26,7 @@ const policySections = [
     icon: Database,
     title: 'Information We Collect',
     paragraphs: [
-      'When you browse the TOTER Packers & Movers website, request a moving estimate, or contact our team by phone, email, or WhatsApp, we collect only the information reasonably necessary to respond to your enquiry and coordinate your relocation or freight service.',
+      'When you browse the Shiftora Logistics website, request a moving estimate, or contact our team by phone, email, or WhatsApp, we collect only the information reasonably necessary to respond to your enquiry and coordinate your relocation or freight service.',
       'Information may be provided directly by you when filling out an online quotation form, speaking with a relocation coordinator, or communicating relocation inventory details.',
     ],
     bullets: [
@@ -57,7 +57,7 @@ const policySections = [
     icon: FileText,
     title: 'How Customer Information Is Used',
     paragraphs: [
-      'TOTER Packers & Movers uses customer information strictly for legitimate operational and customer-support purposes related to packing, moving, and logistics services:',
+      'Shiftora Logistics uses customer information strictly for legitimate operational and customer-support purposes related to packing, moving, and logistics services:',
     ],
     bullets: [
       'Evaluating your relocation requirements and preparing a customized moving or freight quotation',
@@ -116,7 +116,7 @@ const policySections = [
     icon: Share2,
     title: 'Sharing of Information with Service Partners',
     paragraphs: [
-      'To execute inter-city, international, vehicle carrier, air freight, sea freight, or specialized industrial moves, TOTER Packers & Movers may share necessary operational details (such as pickup/delivery addresses, contact numbers, and consignment descriptions) with trusted operational partners involved in fulfilling your move.',
+      'To execute inter-city, international, vehicle carrier, air freight, sea freight, or specialized industrial moves, Shiftora Logistics may share necessary operational details (such as pickup/delivery addresses, contact numbers, and consignment descriptions) with trusted operational partners involved in fulfilling your move.',
       'Information may also be disclosed where required by law, highway/transport authorities, customs officials (for international shipments), or statutory check-posts during goods transit.',
     ],
     bullets: [
@@ -131,7 +131,7 @@ const policySections = [
     icon: Shield,
     title: 'Customer Rights and Contact Information',
     paragraphs: [
-      'You may contact TOTER Packers & Movers at any time to review the personal contact details you have shared with us, request corrections to inaccurate information, or ask that we stop contacting you regarding an unbooked quotation enquiry.',
+      'You may contact Shiftora Logistics at any time to review the personal contact details you have shared with us, request corrections to inaccurate information, or ask that we stop contacting you regarding an unbooked quotation enquiry.',
       'For any questions regarding this Privacy Policy or how your information is handled, please reach out to us directly using the official contact details below.',
     ],
     bullets: [
@@ -144,9 +144,9 @@ const policySections = [
 
 export const PrivacyPolicyPage: React.FC = () => {
   useEffect(() => {
-    const title = 'Privacy Policy | TOTER Packers & Movers';
+    const title = 'Privacy Policy | Shiftora Logistics';
     const description =
-      'Read the Privacy Policy of TOTER Packers & Movers covering how we collect, use, protect, and handle personal contact details and moving quotation enquiries.';
+      'Read the Privacy Policy of Shiftora Logistics covering how we collect, use, protect, and handle personal contact details and moving quotation enquiries.';
 
     document.title = title;
     if (typeof document.querySelector === 'function') {
@@ -160,7 +160,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
   const whatsappUrl =
     'https://wa.me/917575096349?text=' +
-    encodeURIComponent('Hi Toter, I have a question regarding your services and privacy policy.');
+    encodeURIComponent('Hi Shiftora Logistics, I have a question regarding your services and privacy policy.');
 
   return (
     <main className="flex-1 bg-[#081426] text-white">
@@ -353,7 +353,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               Explore Our Services
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              TOTER Relocation &amp; Freight Solutions
+              Shiftora Logistics Relocation &amp; Freight Solutions
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -377,7 +377,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FF641A]/20 via-[#081426] to-[#4F8FF7]/10 border border-white/10 p-8 sm:p-12 lg:p-14 text-center shadow-2xl">
             <div className="relative z-10 max-w-2xl mx-auto">
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
-                Planning a Move with <span className="text-[#FF641A]">TOTER</span>?
+                Planning a Move with <span className="text-[#FF641A]">Shiftora Logistics</span>?
               </h2>
               <p className="text-white/70 text-sm sm:text-base mb-8 leading-relaxed">
                 Speak with our relocation coordinators for a clear, itemised moving quotation tailored to your household, office, vehicle, or cargo requirements.

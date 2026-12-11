@@ -38,7 +38,7 @@ const termsSections: TermsSection[] = [
     icon: FileCheck,
     title: 'Acceptance of Terms',
     paragraphs: [
-      'By accessing the TOTER Packers & Movers website, requesting a moving estimate, or booking relocation, packing, vehicle transport, or freight services with TOTER Packers & Movers ("TOTER", "we", "our", or "us"), you agree to be bound by these Terms of Service and any written quotation or consignment terms agreed at the time of booking.',
+      'By accessing the Shiftora Logistics website, requesting a moving estimate, or booking relocation, packing, vehicle transport, or freight services with Shiftora Logistics ("Shiftora Logistics", "we", "our", or "us"), you agree to be bound by these Terms of Service and any written quotation or consignment terms agreed at the time of booking.',
       'If you are booking services on behalf of a company, business, or household member, you confirm that you have the authority to accept these terms and coordinate the relocation on their behalf.',
     ],
     bullets: [
@@ -52,7 +52,7 @@ const termsSections: TermsSection[] = [
     icon: Truck,
     title: 'Moving and Transportation Services',
     paragraphs: [
-      'TOTER Packers & Movers provides residential relocation, corporate shifting, office relocation, door-to-door relocation, international relocation coordination, car shifting by car carrier, industrial relocation, and road, air, and sea freight services.',
+      'Shiftora Logistics provides residential relocation, corporate shifting, office relocation, door-to-door relocation, international relocation coordination, car shifting by car carrier, industrial relocation, and road, air, and sea freight services.',
       'All services are subject to route availability, vehicle access at origin and destination, compliance with transport regulations, and safe handling conditions.',
     ],
     bullets: [
@@ -83,7 +83,7 @@ const termsSections: TermsSection[] = [
     title: 'Packing and Handling Responsibilities',
     paragraphs: [
       'When professional packing is included in your service scope, our crew uses appropriate packing materials—such as corrugated cartons, bubble wrap, corrugated rolls, stretch film, and protective wrapping—suited to the nature of the goods.',
-      'For customer-packed boxes or sealed cartons packed without supervision by TOTER crew members, TOTER can only verify external carton condition and cannot inspect or verify the internal cushioning or contents.',
+      'For customer-packed boxes or sealed cartons packed without supervision by Shiftora Logistics crew members, Shiftora Logistics can only verify external carton condition and cannot inspect or verify the internal cushioning or contents.',
     ],
     bullets: [
       'Fragile glassware, electronics, artwork, and marble/glass furniture tops should be declared prior to packing',
@@ -128,12 +128,12 @@ const termsSections: TermsSection[] = [
     icon: Clock,
     title: 'Delays and Unforeseen Circumstances',
     paragraphs: [
-      'TOTER Packers & Movers plans transit schedules carefully and communicates estimated delivery windows based on normal highway, rail, air, or sea operating conditions.',
+      'Shiftora Logistics plans transit schedules carefully and communicates estimated delivery windows based on normal highway, rail, air, or sea operating conditions.',
       'Transit timelines are estimates and may be affected by factors outside reasonable operational control, including severe weather, highway blockades, traffic restrictions, no-entry hours for heavy vehicles, mechanical breakdowns, strikes, port/airline congestion, or customs/check-post inspections.',
     ],
     bullets: [
       'Our team will keep you updated regarding any route disruption or revised arrival window',
-      'TOTER is not liable for indirect or consequential expenses arising from unavoidable transit delays beyond our control',
+      'Shiftora Logistics is not liable for indirect or consequential expenses arising from unavoidable transit delays beyond our control',
     ],
   },
   {
@@ -159,7 +159,7 @@ const termsSections: TermsSection[] = [
     title: 'Dispute Resolution',
     paragraphs: [
       'In the event of any concern, billing question, or service grievance, customers should first contact our customer support desk so our management team can review the booking records and work toward a prompt, fair resolution.',
-      'Any unresolved legal dispute arising out of or relating to services provided by TOTER Packers & Movers shall be governed by the laws of India.',
+      'Any unresolved legal dispute arising out of or relating to services provided by Shiftora Logistics shall be governed by the laws of India.',
     ],
     bullets: [
       'Direct escalation channel via our official support email and telephone number',
@@ -174,7 +174,7 @@ const termsSections: TermsSection[] = [
     icon: Phone,
     title: 'Contact Information',
     paragraphs: [
-      'For questions about these Terms of Service, quotation clarifications, or booking assistance, please contact TOTER Packers & Movers using our official contact details.',
+      'For questions about these Terms of Service, quotation clarifications, or booking assistance, please contact Shiftora Logistics using our official contact details.',
     ],
     bullets: [
       `Business Name: ${siteConfig.legalEntityName}`,
@@ -187,9 +187,9 @@ const termsSections: TermsSection[] = [
 
 export const TermsOfServicePage: React.FC = () => {
   useEffect(() => {
-    const title = 'Terms of Service | TOTER Packers & Movers';
+    const title = 'Terms of Service | Shiftora Logistics';
     const description =
-      'Review the Terms of Service for TOTER Packers & Movers covering quotations, booking conditions, packing and customer responsibilities, transit, and support.';
+      'Review the Terms of Service for Shiftora Logistics covering quotations, booking conditions, packing and customer responsibilities, transit, and support.';
 
     document.title = title;
     if (typeof document.querySelector === 'function') {
@@ -203,7 +203,7 @@ export const TermsOfServicePage: React.FC = () => {
 
   const whatsappUrl =
     'https://wa.me/917575096349?text=' +
-    encodeURIComponent('Hi Toter, I would like to clarify booking terms and get a moving quotation.');
+    encodeURIComponent('Hi Shiftora Logistics, I would like to clarify booking terms and get a moving quotation.');
 
   return (
     <main className="flex-1 bg-[#081426] text-white">
@@ -396,7 +396,7 @@ export const TermsOfServicePage: React.FC = () => {
               Our Service Portfolio
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Explore TOTER Moving &amp; Freight Services
+              Explore Shiftora Logistics Moving &amp; Freight Services
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">

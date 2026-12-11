@@ -104,7 +104,7 @@ export const Header: React.FC = () => {
           className="flex items-center shrink-0 group"
           id="brand-logo-link"
           onClick={closeMobileMenu}
-          aria-label="TOTER Packers & Movers Home"
+          aria-label="Shiftora Logistics Home"
         >
           <Logo size="md" theme="light" />
         </Link>
@@ -244,7 +244,7 @@ export const Header: React.FC = () => {
             <Link
               to="/"
               onClick={closeMobileMenu}
-              aria-label="TOTER Packers & Movers Home"
+              aria-label="Shiftora Logistics Home"
             >
               <Logo size="sm" theme="light" />
             </Link>

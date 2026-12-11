@@ -18,13 +18,13 @@ export const HeroSection: React.FC = () => {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
-      aria-label="Hero – TOTER Packers & Movers"
+      aria-label="Hero – Shiftora Logistics"
     >
       {/* Full-width, full-height background image with subtle dark navy overlay */}
       <div className="absolute inset-0 z-0">
         <img
           src={heroBgUrl}
-          alt="TOTER Packers & Movers International Moving Truck and Boxes"
+          alt="Shiftora Logistics International Moving Truck and Boxes"
           className="w-full h-full object-cover object-center"
           fetchPriority="high"
           loading="eager"
@@ -49,7 +49,7 @@ export const HeroSection: React.FC = () => {
             >
               <ShieldCheck className="w-4 h-4 text-[#FF641A] shrink-0" />
               <span>
-                TOTER Packers &amp; Movers &middot;{' '}
+                Shiftora Logistics &middot;{' '}
                 {isLoading ? (
                   <span className="inline-flex items-center gap-1.5 text-white/80 animate-pulse" data-testid="location-loading">
                     Locating city...
@@ -72,7 +72,7 @@ export const HeroSection: React.FC = () => {
             {/* Supporting Copy */}
             <p className="text-base sm:text-xl text-white/90 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed drop-shadow">
               Professional packing, moving and logistics solutions for homes and businesses.
-              Whether relocating across town, interstate, or worldwide, TOTER Packers &amp; Movers
+              Whether relocating across town, interstate, or worldwide, Shiftora Logistics
               delivers standardized multi-layer protection, transparent pricing, and dedicated
               door-to-door coordination.
             </p>
@@ -123,7 +123,7 @@ export const HeroSection: React.FC = () => {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={heroBgUrl}
-                  alt="TOTER Packers & Movers fleet and packed relocation boxes"
+                  alt="Shiftora Logistics fleet and packed relocation boxes"
                   className="w-full h-full object-cover object-center"
                   loading="eager"
                 />

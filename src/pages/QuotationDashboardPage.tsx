@@ -516,7 +516,7 @@ export const QuotationDashboardPage: React.FC = () => {
       <div className="min-h-screen bg-[#081426] text-white flex flex-col justify-center items-center px-4 py-12">
         <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-8">
           <div className="flex flex-col items-center text-center mb-6">
-            <Logo size="md" theme="dark" />
+            <Logo size="md" theme="dark" brand="toter" />
             <span className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF641A]/15 border border-[#FF641A]/30 text-[#FF641A] text-xs font-bold uppercase tracking-wider">
               <Lock className="w-3.5 h-3.5" />
               Administrator Portal
@@ -607,7 +607,7 @@ export const QuotationDashboardPage: React.FC = () => {
       <header className="bg-[#081426] text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Logo size="sm" theme="dark" />
+            <Logo size="sm" theme="dark" brand="toter" />
             <div className="hidden sm:block pl-4 border-l border-slate-700">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#FF641A]">
                 Quotation Management System

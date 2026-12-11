@@ -56,7 +56,7 @@ export const ServicesSection: React.FC = () => {
             Comprehensive Moving &amp; Logistics Solutions
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            TOTER Packers &amp; Movers manages each relocation and cargo shipment with specialized
+            Shiftora Logistics manages each relocation and cargo shipment with specialized
             multi-layer packing materials, calibrated transport, and dedicated coordination tailored
             to your requirements.
           </p>

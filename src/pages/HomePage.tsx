@@ -13,11 +13,24 @@ export const HomePage: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
+    document.title = 'Shiftora Logistics | Professional Packers & Movers Relocation Services';
+    if (typeof document.querySelector === 'function') {
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Shiftora Logistics provides reliable, stress-free household relocation, corporate office shifting, and vehicle transport services with transparent pricing and standardized 4-layer packaging.'
+        );
+      }
+    }
+
     if (location.hash) {
       const element = document.getElementById(location.hash.substring(1));
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
+    } else {
+      window.scrollTo(0, 0);
     }
   }, [location]);
 
@@ -35,7 +48,7 @@ export const HomePage: React.FC = () => {
       {/* Real relocation and freight work photos */}
       <WorkGallerySection />
 
-      {/* 4. Why Choose Toter */}
+      {/* 4. Why Choose Shiftora Logistics */}
       <WhyToterSection />
 
       {/* 5. How It Works */}
@@ -49,4 +62,3 @@ export const HomePage: React.FC = () => {
     </main>
   );
 };
-

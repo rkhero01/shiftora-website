@@ -1,11 +1,11 @@
 import type { SiteConfig } from '../types';
 
 export const siteConfig: SiteConfig = {
-  brandName: 'TOTER',
-  legalEntityName: 'TOTER Packers & Movers',
+  brandName: 'Shiftora Logistics',
+  legalEntityName: 'Shiftora Logistics',
   tagline: 'Moving Beyond Borders, Delivering With Care.',
   description:
-    'Toter provides dependable home and office relocation, careful multi-layer packing, transparent pricing, and planned transit coordination.',
+    'Shiftora Logistics provides dependable home and office relocation, careful multi-layer packing, transparent pricing, and planned transit coordination.',
   
   contact: {
     phoneDisplay: '7575096349',
@@ -149,7 +149,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/#services' },
-    { label: 'Why Toter', href: '/#why-us' },
+    { label: 'Why Shiftora Logistics', href: '/#why-us' },
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'Service Areas', href: '/#service-areas' },
     { label: 'Get Quote', href: '/#get-quote' },

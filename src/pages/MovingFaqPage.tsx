@@ -31,9 +31,9 @@ const faqItems: FaqItem[] = [
   {
     id: 'how-do-i-book-a-move',
     category: 'Booking & Quotes',
-    question: 'How do I book a move with Toter?',
+    question: 'How do I book a move with Shiftora Logistics?',
     answer:
-      'Booking a move with TOTER Packers & Movers is straightforward. Simply reach out to us via our online quote form, phone call, or WhatsApp with your origin, destination, preferred moving date, and basic inventory details. Our relocation coordinator will review your requirements, provide a clear written quotation, and confirm your moving schedule and crew allocation once you approve the estimate.',
+      'Booking a move with Shiftora Logistics is straightforward. Simply reach out to us via our online quote form, phone call, or WhatsApp with your origin, destination, preferred moving date, and basic inventory details. Our relocation coordinator will review your requirements, provide a clear written quotation, and confirm your moving schedule and crew allocation once you approve the estimate.',
     highlights: [
       'Share your origin, destination, and tentative moving date',
       'Complete a quick inventory discussion or pre-move survey',
@@ -77,7 +77,7 @@ const faqItems: FaqItem[] = [
     category: 'Packing & Transit',
     question: 'Do you provide packing materials?',
     answer:
-      'Yes. When you book full packing service with TOTER Packers & Movers, our crew arrives on moving day equipped with all required professional packing supplies—including multi-ply corrugated boxes, bubble wrap, corrugated rolls, stretch film, edge guards, and packing tape—tailored to your household or office inventory.',
+      'Yes. When you book full packing service with Shiftora Logistics, our crew arrives on moving day equipped with all required professional packing supplies—including multi-ply corrugated boxes, bubble wrap, corrugated rolls, stretch film, edge guards, and packing tape—tailored to your household or office inventory.',
     highlights: [
       'Heavy-duty corrugated cartons for books, kitchenware, and clothes',
       'Bubble wrap, foam sheets, and corrugated rolls for fragile items and appliances',
@@ -125,7 +125,7 @@ const faqItems: FaqItem[] = [
     category: 'Services',
     question: 'Do you transport cars and bikes?',
     answer:
-      'Yes. TOTER Packers & Movers provides dedicated vehicle transportation across India. Cars are loaded onto specialized hydraulic car carrier trailers using wheel locks and a pre-dispatch condition inspection checklist, while two-wheelers (bikes and scooters) are securely wrapped with protective padding to prevent scratches during transit.',
+      'Yes. Shiftora Logistics provides dedicated vehicle transportation across India. Cars are loaded onto specialized hydraulic car carrier trailers using wheel locks and a pre-dispatch condition inspection checklist, while two-wheelers (bikes and scooters) are securely wrapped with protective padding to prevent scratches during transit.',
     highlights: [
       'Enclosed and standard car carrier trailers with hydraulic ramps',
       'Pre-loading vehicle condition checklist and wheel tie-down restraints',
@@ -157,7 +157,7 @@ const faqItems: FaqItem[] = [
     category: 'Services',
     question: 'Do you offer international moving?',
     answer:
-      'Yes. TOTER provides International Relocation as well as Air Freight and Sea Freight solutions for overseas moves. We assist with export-grade packing (including ISPM-15 heat-treated wooden crating where required), export documentation guidance, customs clearance coordination, and Full Container Load (FCL), Less than Container Load (LCL), or air cargo shipping.',
+      'Yes. Shiftora Logistics provides International Relocation as well as Air Freight and Sea Freight solutions for overseas moves. We assist with export-grade packing (including ISPM-15 heat-treated wooden crating where required), export documentation guidance, customs clearance coordination, and Full Container Load (FCL), Less than Container Load (LCL), or air cargo shipping.',
     highlights: [
       'Export-grade multi-layer packing and ISPM-15 wooden crating',
       'Air freight for urgent shipments and sea freight (FCL/LCL) for full households',
@@ -187,9 +187,9 @@ const faqItems: FaqItem[] = [
   {
     id: 'how-can-i-contact-toter',
     category: 'Support',
-    question: 'How can I contact Toter?',
+    question: 'How can I contact Shiftora Logistics?',
     answer:
-      `You can reach TOTER Packers & Movers seven days a week (${siteConfig.contact.operatingHours}) by calling ${siteConfig.contact.phoneDisplay}, chatting with us on WhatsApp, emailing ${siteConfig.contact.email}, or visiting our office at ${siteConfig.contact.addressSummary}.`,
+      `You can reach Shiftora Logistics seven days a week (${siteConfig.contact.operatingHours}) by calling ${siteConfig.contact.phoneDisplay}, chatting with us on WhatsApp, emailing ${siteConfig.contact.email}, or visiting our office at ${siteConfig.contact.addressSummary}.`,
     highlights: [
       `Phone: ${siteConfig.contact.phoneDisplay}`,
       `Email: ${siteConfig.contact.email}`,
@@ -205,9 +205,9 @@ export const MovingFaqPage: React.FC = () => {
   );
 
   useEffect(() => {
-    const title = 'Moving FAQ — Frequently Asked Questions | TOTER Packers & Movers';
+    const title = 'Moving FAQ — Frequently Asked Questions | Shiftora Logistics';
     const description =
-      'Find answers to common questions about booking a move with TOTER Packers & Movers, getting quotations, packing materials, car transport, office relocation, and international moving.';
+      'Find answers to common questions about booking a move with Shiftora Logistics, getting quotations, packing materials, car transport, office relocation, and international moving.';
 
     document.title = title;
     if (typeof document.querySelector === 'function') {
@@ -225,7 +225,7 @@ export const MovingFaqPage: React.FC = () => {
 
   const whatsappUrl =
     'https://wa.me/917575096349?text=' +
-    encodeURIComponent('Hi Toter, I have a question about planning my upcoming move.');
+    encodeURIComponent('Hi Shiftora Logistics, I have a question about planning my upcoming move.');
 
   return (
     <main className="flex-1 bg-[#081426] text-white">
@@ -446,7 +446,7 @@ export const MovingFaqPage: React.FC = () => {
               Complete Service Directory
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Explore All 10 TOTER Services
+              Explore All 10 Shiftora Logistics Services
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -470,7 +470,7 @@ export const MovingFaqPage: React.FC = () => {
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FF641A]/20 via-[#081426] to-[#4F8FF7]/10 border border-white/10 p-8 sm:p-12 lg:p-14 text-center shadow-2xl">
             <div className="relative z-10 max-w-2xl mx-auto">
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
-                Ready to Book Your Move with <span className="text-[#FF641A]">TOTER</span>?
+                Ready to Book Your Move with <span className="text-[#FF641A]">Shiftora Logistics</span>?
               </h2>
               <p className="text-white/70 text-sm sm:text-base mb-8 leading-relaxed">
                 Get a clear, no-obligation moving quotation from our team today. Call us at{' '}

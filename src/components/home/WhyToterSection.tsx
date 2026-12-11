@@ -66,7 +66,7 @@ export const WhyToterSection: React.FC = () => {
       <Container className="relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
-            Why Choose Toter
+            Why Choose Shiftora Logistics
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Built on Careful Handling &amp; Honest Communication

@@ -84,13 +84,13 @@ export const QuoteCtaSection: React.FC = () => {
         setStatus('error');
         setErrorMessage(
           result?.message ||
-            'Too many requests received from your network. Please call our hotline directly.'
+          'Too many requests received from your network. Please call our hotline directly.'
         );
       } else {
         setStatus('error');
         setErrorMessage(
           result?.message ||
-            'Unable to process your request at this moment. Please call our support line directly.'
+          'Unable to process your request at this moment. Please call our support line directly.'
         );
       }
     } catch {
@@ -194,7 +194,7 @@ export const QuoteCtaSection: React.FC = () => {
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    A Toter move coordinator will review inventory logistics and contact you shortly
+                    A Shiftora Logistics move coordinator will review inventory logistics and contact you shortly
                     to confirm route feasibility and provide an itemized quote.
                   </p>
 
@@ -265,9 +265,8 @@ export const QuoteCtaSection: React.FC = () => {
                         value={formData.customerName}
                         onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
                         disabled={status === 'submitting'}
-                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${
-                          fieldErrors.customerName ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                        }`}
+                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${fieldErrors.customerName ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
+                          }`}
                       />
                       {fieldErrors.customerName && (
                         <p className="text-[11px] text-red-600 mt-1">{fieldErrors.customerName}</p>
@@ -287,9 +286,8 @@ export const QuoteCtaSection: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         disabled={status === 'submitting'}
-                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${
-                          fieldErrors.phone ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                        }`}
+                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${fieldErrors.phone ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
+                          }`}
                       />
                       {fieldErrors.phone && (
                         <p className="text-[11px] text-red-600 mt-1">{fieldErrors.phone}</p>
@@ -312,9 +310,8 @@ export const QuoteCtaSection: React.FC = () => {
                         value={formData.fromCity}
                         onChange={(e) => setFormData({ ...formData, fromCity: e.target.value })}
                         disabled={status === 'submitting'}
-                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${
-                          fieldErrors.originCity ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                        }`}
+                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${fieldErrors.originCity ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
+                          }`}
                       />
                       {fieldErrors.originCity && (
                         <p className="text-[11px] text-red-600 mt-1">{fieldErrors.originCity}</p>
@@ -334,9 +331,8 @@ export const QuoteCtaSection: React.FC = () => {
                         value={formData.toCity}
                         onChange={(e) => setFormData({ ...formData, toCity: e.target.value })}
                         disabled={status === 'submitting'}
-                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${
-                          fieldErrors.destinationCity ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                        }`}
+                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${fieldErrors.destinationCity ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
+                          }`}
                       />
                       {fieldErrors.destinationCity && (
                         <p className="text-[11px] text-red-600 mt-1">{fieldErrors.destinationCity}</p>
@@ -379,9 +375,8 @@ export const QuoteCtaSection: React.FC = () => {
                         value={formData.moveDate}
                         onChange={(e) => setFormData({ ...formData, moveDate: e.target.value })}
                         disabled={status === 'submitting'}
-                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${
-                          fieldErrors.moveDate ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                        }`}
+                        className={`w-full text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${fieldErrors.moveDate ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
+                          }`}
                       />
                       {fieldErrors.moveDate && (
                         <p className="text-[11px] text-red-600 mt-1">{fieldErrors.moveDate}</p>
