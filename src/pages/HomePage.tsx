@@ -6,6 +6,7 @@ import { ServicesSection } from '../components/home/ServicesSection';
 import { WhyToterSection } from '../components/home/WhyToterSection';
 import { HowItWorksSection } from '../components/home/HowItWorksSection';
 import { ServiceAreasSection } from '../components/home/ServiceAreasSection';
+import { CustomerReviewsSection } from '../components/home/CustomerReviewsSection';
 import { QuoteCtaSection } from '../components/home/QuoteCtaSection';
 import { WorkGallerySection } from '../components/home/WorkGallerySection';
 
@@ -57,7 +58,10 @@ export const HomePage: React.FC = () => {
       {/* 6. Service Areas */}
       <ServiceAreasSection />
 
-      {/* 7. Quote CTA */}
+      {/* 7. Customer Reviews & Ratings Slider */}
+      <CustomerReviewsSection />
+
+      {/* 8. Quote CTA */}
       <QuoteCtaSection />
     </main>
   );

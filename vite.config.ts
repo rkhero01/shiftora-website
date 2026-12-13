@@ -19,6 +19,7 @@ const serviceRoutes = [
   'terms-of-service',
   'moving-faq',
   'admin/quotations',
+  'admin/reviews',
 ]
 
 function githubPagesSpa() {

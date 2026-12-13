@@ -18,6 +18,7 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsOfServicePage } from './pages/TermsOfServicePage';
 import { MovingFaqPage } from './pages/MovingFaqPage';
 import { QuotationDashboardPage } from './pages/QuotationDashboardPage';
+import { ReviewsManagerPage } from './pages/ReviewsManagerPage';
 
 const AppLayout: React.FC = () => {
   const location = useLocation();
@@ -64,6 +65,8 @@ const AppLayout: React.FC = () => {
           <Route path="/terms-of-service.html" element={<TermsOfServicePage />} />
           <Route path="/moving-faq" element={<MovingFaqPage />} />
           <Route path="/moving-faq.html" element={<MovingFaqPage />} />
+          <Route path="/admin/reviews" element={<ReviewsManagerPage />} />
+          <Route path="/admin/reviews.html" element={<ReviewsManagerPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>
