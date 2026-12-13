@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
     secondaryPhoneRaw: 'tel:+917428614678',
     whatsappUrl: 'https://wa.me/918368743974',
     secondaryWhatsappUrl: 'https://wa.me/917428614678',
-    email: 'contact@toter.in',
+    email: 'contact@shiftoralogistics.in',
     operatingHours: 'Mon - Sun: 7:00 AM - 9:00 PM',
     addressSummary: 'Near Shiv Mandir, Main Chauk, Dhul Siras, Dwarka, Sector 24, Delhi – 110077',
   },

@@ -298,6 +298,13 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                 <a href={siteConfig.contact.secondaryPhoneRaw} className="text-[#FF641A] font-semibold hover:underline">
                   {siteConfig.contact.secondaryPhoneDisplay}
                 </a>
+                , or email{' '}
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="text-[#FF641A] font-semibold hover:underline"
+                >
+                  {siteConfig.contact.email}
+                </a>
                 .
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">

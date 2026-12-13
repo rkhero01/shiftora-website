@@ -8,6 +8,7 @@ import {
   ChevronDown,
   MessageCircle,
   MapPin,
+  Mail,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from './Container';
@@ -87,6 +88,15 @@ export const Header: React.FC = () => {
               <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Dwarka, Sector 24, Delhi – 110077</span>
             </span>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="hidden md:inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-400 transition-colors font-medium"
+              id="topbar-email-link"
+            >
+              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>{siteConfig.contact.email}</span>
+            </a>
+            <span className="hidden md:inline text-slate-600">|</span>
             <a
               href={siteConfig.contact.phoneRaw}
               className="inline-flex items-center gap-1.5 text-white hover:text-amber-400 transition-colors font-semibold"
@@ -378,7 +388,16 @@ export const Header: React.FC = () => {
               Get a Free Quote
             </Button>
 
-            <p className="text-[11px] text-slate-500 flex items-start gap-1.5 pt-1">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="text-xs text-slate-700 hover:text-amber-600 transition-colors flex items-center gap-1.5 pt-1 font-medium"
+              id="mobile-drawer-email-link"
+            >
+              <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="break-all">{siteConfig.contact.email}</span>
+            </a>
+
+            <p className="text-[11px] text-slate-500 flex items-start gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
               <span>{siteConfig.contact.addressSummary}</span>
             </p>

@@ -31,6 +31,8 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const ENQUIRY_RECIPIENT_EMAIL =
+  process.env.ENQUIRY_RECIPIENT_EMAIL || 'contact@shiftoralogistics.in';
 
 // Trust reverse proxy (Vite dev server or production reverse proxy)
 app.set('trust proxy', 1);
@@ -123,7 +125,9 @@ app.post('/api/enquiries', enquiryRateLimiter, (req, res) => {
       status: 'new',
     });
 
-    console.log(`[Toter API] New enquiry stored securely. Ref: ${referenceCode}, Service: ${serviceType}`);
+    console.log(
+      `[Shiftora Logistics API] New enquiry stored securely. Ref: ${referenceCode}, Service: ${serviceType}, Recipient: ${ENQUIRY_RECIPIENT_EMAIL}`
+    );
 
     return res.status(201).json({
       success: true,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Phone, AlertCircle, CheckCircle2, ShieldCheck, MapPin, Truck, Loader2, MessageCircle } from 'lucide-react';
+import { Send, Phone, Mail, AlertCircle, CheckCircle2, ShieldCheck, MapPin, Truck, Loader2, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from '../common/Container';
 import { Button } from '../common/Button';
@@ -195,10 +195,19 @@ export const QuoteCtaSection: React.FC = () => {
                 </div>
 
                 <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="pt-3 border-t border-slate-800/80 flex items-center gap-2 text-xs text-slate-200 hover:text-amber-400 transition-colors font-medium"
+                  id="quote-section-email-link"
+                >
+                  <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span className="break-all">{siteConfig.contact.email}</span>
+                </a>
+
+                <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.addressSummary)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pt-3 border-t border-slate-800/80 flex items-start gap-2 text-[11px] text-slate-300 hover:text-amber-400 transition-colors"
+                  className="flex items-start gap-2 text-[11px] text-slate-300 hover:text-amber-400 transition-colors"
                 >
                   <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.addressSummary}</span>
@@ -293,6 +302,10 @@ export const QuoteCtaSection: React.FC = () => {
                           or{' '}
                           <a href={siteConfig.contact.secondaryPhoneRaw} className="font-bold underline">
                             {siteConfig.contact.secondaryPhoneDisplay}
+                          </a>
+                          , or email{' '}
+                          <a href={`mailto:${siteConfig.contact.email}`} className="font-bold underline">
+                            {siteConfig.contact.email}
                           </a>.
                         </p>
                       </div>
