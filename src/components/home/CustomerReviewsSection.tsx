@@ -16,7 +16,11 @@ import {
 import { Container } from '../common/Container';
 import { siteConfig } from '../../config/siteConfig';
 import type { CustomerReview, ReviewsDataset } from '../../types/reviews';
-import { EMPTY_REVIEWS_DATASET, loadActiveReviews } from '../../services/reviewsStorage';
+import {
+  EMPTY_REVIEWS_DATASET,
+  getApprovedPublicReviews,
+  loadActiveReviews,
+} from '../../services/reviewsStorage';
 
 const AUTO_SLIDE_INTERVAL_MS = 3500;
 const TRANSITION_DURATION_MS = 500;
@@ -26,6 +30,11 @@ export interface CustomerReviewsSectionProps {
   datasetOverride?: ReviewsDataset;
   /** Hide the subtle Manage Reviews link when already rendered inside the manager preview */
   hideManageLink?: boolean;
+  /**
+   * Admin-only preview flag.
+   * Defaults to false so ONLY approved reviews are shown on the public website.
+   */
+  includeDrafts?: boolean;
 }
 
 export const StarRating: React.FC<{
@@ -69,8 +78,8 @@ function getVisibleCardsForWidth(width: number): number {
   return 1;
 }
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
+function getInitials(label: string): string {
+  const parts = label.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'SL';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
@@ -79,6 +88,7 @@ function getInitials(name: string): string {
 export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   datasetOverride,
   hideManageLink = false,
+  includeDrafts = false,
 }) => {
   const [loadedDataset, setLoadedDataset] = useState<ReviewsDataset>(
     datasetOverride ?? EMPTY_REVIEWS_DATASET
@@ -87,7 +97,14 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [isLoading, setIsLoading] = useState(!datasetOverride);
 
   const dataset = datasetOverride ?? loadedDataset;
-  const reviews = dataset.reviews;
+  const approvedReviews = useMemo(
+    () => getApprovedPublicReviews(dataset.reviews),
+    [dataset.reviews]
+  );
+
+  // Public website strictly renders approved reviews only; drafts appear ONLY in explicit admin demo preview
+  const reviews = includeDrafts ? dataset.reviews : approvedReviews;
+
   const googleSummary = dataset.googleSummary;
   const hasVerifiedGoogleSummary =
     googleSummary.verified &&
@@ -154,7 +171,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   useEffect(() => {
     setIsTransitioning(false);
     setCurrentIndex(0);
-  }, [totalReviews, effectiveVisible]);
+  }, [totalReviews, effectiveVisible, includeDrafts]);
 
   // Clear pending loop reset timers on unmount
   useEffect(() => {
@@ -204,7 +221,6 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     }
 
     if (currentIndex === 0) {
-      // Snap invisibly to cloned start at totalReviews, then animate smoothly back to totalReviews - 1
       setIsTransitioning(false);
       setCurrentIndex(totalReviews);
       window.requestAnimationFrame(() => {
@@ -296,12 +312,12 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               What Our Customers Say
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Genuine feedback from families and businesses who relocated with Shiftora Logistics
+              Verified feedback from families and businesses who relocated with Shiftora Logistics
               across Delhi, Gurgaon, Faridabad, and Noida.
             </p>
           </div>
 
-          {/* Verified Google Rating Badge (ONLY shown when verified data exists) */}
+          {/* Verified Google Rating Badge (ONLY shown when verified data exists) & Controls */}
           <div className="flex flex-wrap items-center gap-3">
             {hasVerifiedGoogleSummary && (
               <div
@@ -335,7 +351,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               </div>
             )}
 
-            {/* Slider Controls (Desktop header arrows when reviews can slide) */}
+            {/* Slider Controls */}
             {canSlide && (
               <div className="flex items-center gap-2">
                 <button
@@ -371,11 +387,21 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
           </div>
         </div>
 
+        {/* Admin Demo Preview Banner (only when includeDrafts is explicitly enabled inside Admin) */}
+        {includeDrafts && (
+          <div className="mb-6 rounded-xl bg-amber-500/15 border border-amber-400/35 px-4 py-2.5 text-xs text-amber-200 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
+            <span>
+              <strong>Admin Demo Preview:</strong> Showing sample/draft reviews to test the 3.5s automatic slider. Unapproved drafts are strictly hidden from the live public website.
+            </span>
+          </div>
+        )}
+
         {/* Local Draft Preview Banner (only visible to owner previewing local edits) */}
         {isLocalDraft && !hideManageLink && (
           <div className="mb-6 rounded-xl bg-amber-500/15 border border-amber-400/35 px-4 py-2.5 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
             <span>
-              Previewing local review edits saved in this browser. Download <code className="font-mono">reviews.json</code> from the Reviews Manager to publish permanently.
+              Previewing local review changes saved in this browser. Download <code className="font-mono">reviews.json</code> from the Reviews Manager to publish permanently.
             </span>
             <Link
               to="/admin/reviews"
@@ -421,87 +447,125 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   transform: `translateX(-${translatePercent}%)`,
                 }}
               >
-                {trackItems.map((review, idx) => (
-                  <div
-                    key={`${review.id}-${idx}`}
-                    className="shrink-0 px-3"
-                    style={{ width: `${100 / effectiveVisible}%` }}
-                  >
-                    <article className="h-full rounded-2xl bg-white text-slate-900 border border-slate-200/90 shadow-xl p-6 flex flex-col justify-between">
-                      <div>
-                        {/* Card Top: Stars + Quote Icon */}
-                        <div className="flex items-center justify-between gap-2 mb-4">
-                          <div className="flex items-center gap-2">
-                            <StarRating rating={review.rating} size="sm" />
-                            <span className="text-xs font-bold text-slate-700">
-                              {review.rating.toFixed(1)}
+                {trackItems.map((review, idx) => {
+                  const isDraftCard = review.status !== 'approved';
+                  const displayHeading =
+                    review.customerName.trim() ||
+                    review.category ||
+                    'Sample Draft (Pending Customer Name)';
+                  return (
+                    <div
+                      key={`${review.id}-${idx}`}
+                      className="shrink-0 px-3"
+                      style={{ width: `${100 / effectiveVisible}%` }}
+                    >
+                      <article
+                        className={`h-full rounded-2xl bg-white text-slate-900 border shadow-xl p-6 flex flex-col justify-between ${
+                          isDraftCard
+                            ? 'border-amber-300/90 ring-1 ring-amber-200'
+                            : 'border-slate-200/90'
+                        }`}
+                      >
+                        <div>
+                          {/* Card Top: Stars or Pending Badge + Quote Icon */}
+                          <div className="flex items-center justify-between gap-2 mb-4">
+                            {review.rating !== null ? (
+                              <div className="flex items-center gap-2">
+                                <StarRating rating={review.rating} size="sm" />
+                                <span className="text-xs font-bold text-slate-700">
+                                  {review.rating.toFixed(1)}
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                Sample Draft &bull; Rating Pending
+                              </span>
+                            )}
+                            <Quote
+                              className="w-6 h-6 text-[#FF641A]/25 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </div>
+
+                          {/* Optional Category Pill */}
+                          {review.category && (
+                            <span className="inline-block mb-2.5 text-[11px] font-bold uppercase tracking-wider text-[#FF641A] bg-orange-50 border border-orange-100 px-2.5 py-0.5 rounded-md">
+                              {review.category}
                             </span>
-                          </div>
-                          <Quote
-                            className="w-6 h-6 text-[#FF641A]/25 shrink-0"
-                            aria-hidden="true"
-                          />
+                          )}
+
+                          {/* Review Text */}
+                          <p className="text-sm text-slate-700 leading-relaxed">
+                            &ldquo;{review.reviewText}&rdquo;
+                          </p>
                         </div>
 
-                        {/* Review Text */}
-                        <p className="text-sm text-slate-700 leading-relaxed">
-                          &ldquo;{review.reviewText}&rdquo;
-                        </p>
-                      </div>
+                        {/* Reviewer Footer */}
+                        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 rounded-full bg-[#081426] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-[#FF641A]/30">
+                              {getInitials(displayHeading)}
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="text-sm font-bold text-slate-900 truncate">
+                                {review.customerName.trim() || 'Pending Customer Approval'}
+                              </h3>
+                              {review.location && (
+                                <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate">
+                                  <MapPin className="w-3 h-3 text-[#FF641A] shrink-0" />
+                                  <span className="truncate">{review.location}</span>
+                                </p>
+                              )}
+                            </div>
+                          </div>
 
-                      {/* Reviewer Footer */}
-                      <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-full bg-[#081426] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-[#FF641A]/30">
-                            {getInitials(review.customerName)}
-                          </div>
-                          <div className="min-w-0">
-                            <h3 className="text-sm font-bold text-slate-900 truncate">
-                              {review.customerName}
-                            </h3>
-                            {review.location && (
-                              <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate">
-                                <MapPin className="w-3 h-3 text-[#FF641A] shrink-0" />
-                                <span className="truncate">{review.location}</span>
-                              </p>
-                            )}
-                          </div>
+                          {(isDraftCard || review.source || review.reviewDate) && (
+                            <div className="text-right shrink-0">
+                              {isDraftCard ? (
+                                <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                  Draft Only
+                                </span>
+                              ) : (
+                                review.source && (
+                                  <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                                    {review.source}
+                                  </span>
+                                )
+                              )}
+                              {review.reviewDate && (
+                                <span className="block text-[11px] text-slate-400 mt-0.5">
+                                  {review.reviewDate}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
-
-                        {(review.source || review.reviewDate) && (
-                          <div className="text-right shrink-0">
-                            {review.source && (
-                              <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                                {review.source}
-                              </span>
-                            )}
-                            {review.reviewDate && (
-                              <span className="block text-[11px] text-slate-400 mt-0.5">
-                                {review.reviewDate}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </article>
-                  </div>
-                ))}
+                      </article>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Pagination Dots & Mobile Navigation Row */}
+            {/* Pagination Dots & Navigation Info Row */}
             {canSlide && (
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-2 flex-wrap justify-center" role="tablist" aria-label="Choose a review slide">
+                <div
+                  className="flex items-center gap-2 flex-wrap justify-center"
+                  role="tablist"
+                  aria-label="Choose a review slide"
+                >
                   {reviews.map((rev, idx) => {
                     const isActive = idx === activeDotIndex;
+                    const dotLabel =
+                      rev.customerName.trim() || rev.category || `Review ${idx + 1}`;
                     return (
                       <button
                         key={rev.id}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        aria-label={`Show review ${idx + 1} by ${rev.customerName}`}
+                        aria-label={`Show review ${idx + 1}: ${dotLabel}`}
                         onClick={() => handleGoToSlide(idx)}
                         className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                           isActive
@@ -531,7 +595,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
             )}
           </div>
         ) : (
-          /* Honest Verified-Only Ready State (Zero Fake Reviews) */
+          /* Honest Verified-Only Public Ready State (Zero Unapproved Drafts / Zero Fake Reviews) */
           <div
             id="reviews-ready-state"
             className="rounded-3xl bg-white/5 border border-white/12 p-8 sm:p-10 text-center max-w-3xl mx-auto backdrop-blur-sm"
@@ -543,9 +607,9 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               Verified Customer Reviews Coming Soon
             </h3>
             <p className="mt-3 text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
-              Shiftora Logistics publishes only authentic feedback from verified relocation
-              customers—we never display fabricated reviews or unverified ratings. Have you moved
-              with us recently? Share your genuine experience with our team.
+              Shiftora Logistics publishes only customer-approved reviews from real relocations—we
+              never display unverified testimonials, fake customer names, or fabricated ratings.
+              Moved with us recently? Share your genuine experience below.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -574,7 +638,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold transition-colors"
                 >
                   <Settings2 className="w-4 h-4 text-[#FF641A]" />
-                  <span>Add Genuine Reviews</span>
+                  <span>Review Admin &amp; Drafts</span>
                 </Link>
               )}
             </div>

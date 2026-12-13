@@ -1,7 +1,13 @@
-import type { CustomerReview, ReviewSource, ReviewsDataset, VerifiedGoogleRatingSummary } from '../types/reviews';
+import type {
+  CustomerReview,
+  ReviewSource,
+  ReviewStatus,
+  ReviewsDataset,
+  VerifiedGoogleRatingSummary,
+} from '../types/reviews';
 import { getAssetUrl } from '../utils/assetUrl';
 
-export const REVIEWS_DRAFT_STORAGE_KEY = 'shiftora_reviews_draft_v1';
+export const REVIEWS_DRAFT_STORAGE_KEY = 'shiftora_reviews_draft_v2';
 
 export const EMPTY_REVIEWS_DATASET: ReviewsDataset = {
   googleSummary: {
@@ -15,11 +21,28 @@ export const EMPTY_REVIEWS_DATASET: ReviewsDataset = {
 
 const VALID_SOURCES: ReadonlySet<string> = new Set(['Google', 'Direct', 'WhatsApp']);
 
-function clampRating(value: unknown): 1 | 2 | 3 | 4 | 5 {
+function sanitizeNullableRating(value: unknown): 1 | 2 | 3 | 4 | 5 | null {
+  if (value === null || value === undefined || value === '') return null;
   const num = Math.round(Number(value));
-  if (!Number.isFinite(num) || num < 1) return 1;
+  if (!Number.isFinite(num)) return null;
+  if (num < 1) return 1;
   if (num > 5) return 5;
   return num as 1 | 2 | 3 | 4 | 5;
+}
+
+export function isEligibleForPublicDisplay(review: CustomerReview): boolean {
+  return (
+    review.status === 'approved' &&
+    review.customerName.trim().length >= 2 &&
+    review.reviewText.trim().length > 0 &&
+    review.rating !== null &&
+    review.rating >= 1 &&
+    review.rating <= 5
+  );
+}
+
+export function getApprovedPublicReviews(reviews: CustomerReview[]): CustomerReview[] {
+  return reviews.filter(isEligibleForPublicDisplay);
 }
 
 export function sanitizeGoogleSummary(raw: unknown): VerifiedGoogleRatingSummary {
@@ -51,17 +74,26 @@ export function sanitizeGoogleSummary(raw: unknown): VerifiedGoogleRatingSummary
 export function sanitizeReview(raw: unknown, fallbackIndex: number): CustomerReview | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Record<string, unknown>;
-  const customerName = typeof obj.customerName === 'string' ? obj.customerName.trim() : '';
   const reviewText = typeof obj.reviewText === 'string' ? obj.reviewText.trim() : '';
+  if (!reviewText) return null;
 
-  if (!customerName || !reviewText) return null;
-
+  const customerName = typeof obj.customerName === 'string' ? obj.customerName.trim() : '';
+  const category = typeof obj.category === 'string' ? obj.category.trim() : '';
   const location = typeof obj.location === 'string' ? obj.location.trim() : '';
   const reviewDate = typeof obj.reviewDate === 'string' ? obj.reviewDate.trim() : '';
   const sourceRaw = typeof obj.source === 'string' ? obj.source.trim() : '';
   const source: ReviewSource | undefined = VALID_SOURCES.has(sourceRaw)
     ? (sourceRaw as ReviewSource)
     : undefined;
+
+  const rating = sanitizeNullableRating(obj.rating);
+  const requestedStatus: ReviewStatus = obj.status === 'approved' ? 'approved' : 'draft';
+
+  // Safety guard: a review cannot be 'approved' without a real customer name and 1–5 star rating
+  const effectiveStatus: ReviewStatus =
+    requestedStatus === 'approved' && customerName.length >= 2 && rating !== null
+      ? 'approved'
+      : 'draft';
 
   const id =
     typeof obj.id === 'string' && obj.id.trim().length > 0
@@ -70,12 +102,15 @@ export function sanitizeReview(raw: unknown, fallbackIndex: number): CustomerRev
 
   return {
     id,
+    ...(category ? { category } : {}),
     customerName,
-    rating: clampRating(obj.rating),
+    rating,
     reviewText,
     ...(location ? { location } : {}),
     ...(reviewDate ? { reviewDate } : {}),
     ...(source ? { source } : {}),
+    status: effectiveStatus,
+    ...(obj.isSampleDraft && effectiveStatus === 'draft' ? { isSampleDraft: true } : {}),
   };
 }
 
