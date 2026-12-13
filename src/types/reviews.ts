@@ -1,22 +1,24 @@
 export type ReviewSource = 'Google' | 'Direct' | 'WhatsApp';
 
-export type ReviewStatus = 'draft' | 'approved';
+export type ReviewStatus = 'published' | 'draft';
 
 export interface CustomerReview {
   id: string;
-  /** Optional topic/service label (e.g., "Household Shifting", "Delhi to Gurgaon") */
-  category?: string;
-  /** Real customer name (empty on unapproved sample drafts until verified customer approves) */
+  /** Review card title / service label (editable) */
+  category: string;
+  /** Actual customer name (leave blank until real customer name is added) */
   customerName: string;
-  /** Actual verified 1–5 star rating (null on unapproved sample drafts until customer provides rating) */
+  /** Actual customer star rating 1–5 (leave null until real rating is added) */
   rating: 1 | 2 | 3 | 4 | 5 | null;
+  /** Review text (editable) */
   reviewText: string;
+  /** Optional customer city/location */
   location?: string;
   reviewDate?: string;
   source?: ReviewSource;
-  /** Only 'approved' reviews are displayed on the public website */
+  /** 'published' reviews show in the homepage slider; 'draft' reviews stay hidden */
   status: ReviewStatus;
-  /** Marks initial sample/demo draft content pending actual customer approval */
+  /** Indicates temporary demo content pending real customer name/rating updates */
   isSampleDraft?: boolean;
 }
 

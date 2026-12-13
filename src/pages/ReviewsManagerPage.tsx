@@ -6,10 +6,10 @@ import {
   ArrowUp,
   Check,
   CheckCircle2,
-  Clock,
   Copy,
   Download,
   Eye,
+  EyeOff,
   Pencil,
   Plus,
   RotateCcw,
@@ -21,12 +21,11 @@ import {
 import { Container } from '../components/common/Container';
 import { CustomerReviewsSection, StarRating } from '../components/home/CustomerReviewsSection';
 import type { CustomerReview, ReviewSource, ReviewStatus, ReviewsDataset } from '../types/reviews';
+import { DEFAULT_REVIEWS_DATASET } from '../config/reviewsData';
 import {
-  EMPTY_REVIEWS_DATASET,
   clearLocalDraftReviews,
   fetchPublishedReviews,
-  getApprovedPublicReviews,
-  isEligibleForPublicDisplay,
+  getPublishedPublicReviews,
   loadActiveReviews,
   sanitizeGoogleSummary,
   sanitizeReviewsDataset,
@@ -52,24 +51,22 @@ const INITIAL_FORM: ReviewFormState = {
   location: '',
   reviewDate: '',
   source: '',
-  status: 'draft',
+  status: 'published',
 };
 
-type FilterTab = 'all' | 'draft' | 'approved';
-type PreviewMode = 'public' | 'demo';
+type FilterTab = 'all' | 'published' | 'draft';
 
 export const ReviewsManagerPage: React.FC = () => {
-  const [dataset, setDataset] = useState<ReviewsDataset>(EMPTY_REVIEWS_DATASET);
+  const [dataset, setDataset] = useState<ReviewsDataset>(DEFAULT_REVIEWS_DATASET);
   const [isLocalDraft, setIsLocalDraft] = useState(false);
   const [form, setForm] = useState<ReviewFormState>(INITIAL_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [filterTab, setFilterTab] = useState<FilterTab>('all');
-  const [previewMode, setPreviewMode] = useState<PreviewMode>('demo');
   const [formError, setFormError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Verified Google summary form strings (disabled by default)
+  // Optional verified Google summary form strings (off by default)
   const [googleVerified, setGoogleVerified] = useState(false);
   const [googleRatingInput, setGoogleRatingInput] = useState('');
   const [googleCountInput, setGoogleCountInput] = useState('');
@@ -78,7 +75,7 @@ export const ReviewsManagerPage: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    document.title = 'Customer Reviews Admin & Drafts | Shiftora Logistics';
+    document.title = 'Edit Customer Reviews | Shiftora Logistics';
     window.scrollTo(0, 0);
 
     loadActiveReviews().then(({ dataset: loaded, isLocalDraft: draft }) => {
@@ -109,12 +106,12 @@ export const ReviewsManagerPage: React.FC = () => {
     }
   };
 
-  const approvedCount = getApprovedPublicReviews(dataset.reviews).length;
-  const draftCount = dataset.reviews.length - approvedCount;
+  const publishedCount = getPublishedPublicReviews(dataset.reviews).length;
+  const hiddenCount = dataset.reviews.length - publishedCount;
 
   const filteredReviews = dataset.reviews.filter((rev) => {
-    if (filterTab === 'approved') return rev.status === 'approved';
-    if (filterTab === 'draft') return rev.status !== 'approved';
+    if (filterTab === 'published') return rev.status === 'published';
+    if (filterTab === 'draft') return rev.status !== 'published';
     return true;
   });
 
@@ -123,33 +120,22 @@ export const ReviewsManagerPage: React.FC = () => {
     setFormError(null);
     setStatusMessage(null);
 
+    const trimmedCategory = form.category.trim();
     const trimmedName = form.customerName.trim();
     const trimmedText = form.reviewText.trim();
-    const trimmedCategory = form.category.trim();
 
+    if (trimmedCategory.length < 2) {
+      setFormError('Please enter a review title (e.g., Household Shifting).');
+      return;
+    }
     if (trimmedText.length < 10) {
       setFormError('Please enter the review text (at least 10 characters).');
       return;
     }
 
-    if (form.status === 'approved') {
-      if (trimmedName.length < 2) {
-        setFormError(
-          'Enter the verified customer name (at least 2 characters) before approving this review for the public website.'
-        );
-        return;
-      }
-      if (form.rating === null) {
-        setFormError(
-          'Select the customer’s actual star rating (1–5 stars) before approving this review for the public website.'
-        );
-        return;
-      }
-    }
-
     const nextReview: CustomerReview = {
-      id: editingId ?? `rev-${Date.now()}`,
-      ...(trimmedCategory ? { category: trimmedCategory } : {}),
+      id: editingId ?? `review-${Date.now()}`,
+      category: trimmedCategory,
       customerName: trimmedName,
       rating: form.rating,
       reviewText: trimmedText,
@@ -157,7 +143,7 @@ export const ReviewsManagerPage: React.FC = () => {
       ...(form.reviewDate.trim() ? { reviewDate: form.reviewDate.trim() } : {}),
       ...(form.source ? { source: form.source } : {}),
       status: form.status,
-      ...(form.status === 'draft' && !trimmedName ? { isSampleDraft: true } : {}),
+      ...(trimmedName.length === 0 ? { isSampleDraft: true } : {}),
     };
 
     const nextReviews = editingId
@@ -166,77 +152,52 @@ export const ReviewsManagerPage: React.FC = () => {
 
     persistDraft(
       { ...dataset, reviews: nextReviews },
-      form.status === 'approved'
-        ? `Approved and saved review from ${trimmedName} (visible on public website).`
-        : editingId
-        ? `Saved draft updates${trimmedCategory ? ` (${trimmedCategory})` : ''}.`
-        : 'Added new draft review (not published until approved).'
+      editingId
+        ? `Updated review "${trimmedCategory}".`
+        : `Added review "${trimmedCategory}".`
     );
 
     setForm(INITIAL_FORM);
     setEditingId(null);
   };
 
-  const handleEditReview = (review: CustomerReview, promptForApproval = false) => {
+  const handleEditReview = (review: CustomerReview) => {
     setEditingId(review.id);
     setForm({
-      category: review.category ?? '',
+      category: review.category,
       customerName: review.customerName,
       rating: review.rating,
       reviewText: review.reviewText,
       location: review.location ?? '',
       reviewDate: review.reviewDate ?? '',
       source: review.source ?? '',
-      status: promptForApproval ? 'approved' : review.status,
+      status: review.status,
     });
+    setFormError(null);
     setStatusMessage(null);
-    setFormError(
-      promptForApproval
-        ? 'Enter the verified customer name and actual star rating (1–5), then click "Save & Approve Review" to publish.'
-        : null
-    );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleToggleApproval = (review: CustomerReview) => {
-    setFormError(null);
-    setStatusMessage(null);
-
-    if (review.status === 'approved') {
-      const nextReviews = dataset.reviews.map((item) =>
-        item.id === review.id ? { ...item, status: 'draft' as ReviewStatus } : item
-      );
-      persistDraft(
-        { ...dataset, reviews: nextReviews },
-        `Moved "${review.customerName || review.category || 'review'}" back to Draft (hidden from public website).`
-      );
-      return;
-    }
-
-    // Attempting to approve directly: verify real customer name and actual star rating exist
-    const candidate: CustomerReview = { ...review, status: 'approved', isSampleDraft: false };
-    if (!isEligibleForPublicDisplay(candidate)) {
-      handleEditReview(review, true);
-      return;
-    }
-
+  const handleToggleVisibility = (review: CustomerReview) => {
+    const nextStatus: ReviewStatus = review.status === 'published' ? 'draft' : 'published';
     const nextReviews = dataset.reviews.map((item) =>
-      item.id === review.id ? candidate : item
+      item.id === review.id ? { ...item, status: nextStatus } : item
     );
     persistDraft(
       { ...dataset, reviews: nextReviews },
-      `Approved review from ${review.customerName} — now visible on the public website.`
+      nextStatus === 'published'
+        ? `"${review.category}" is now visible in the homepage slider.`
+        : `"${review.category}" is now hidden from the homepage slider.`
     );
   };
 
   const handleDeleteReview = (review: CustomerReview) => {
-    const label = review.customerName.trim() || review.category || review.id;
     const nextReviews = dataset.reviews.filter((item) => item.id !== review.id);
     if (editingId === review.id) {
       setEditingId(null);
       setForm(INITIAL_FORM);
     }
-    persistDraft({ ...dataset, reviews: nextReviews }, `Deleted review "${label}".`);
+    persistDraft({ ...dataset, reviews: nextReviews }, `Deleted review "${review.category}".`);
   };
 
   const handleMoveReview = (id: string, direction: -1 | 1) => {
@@ -271,7 +232,7 @@ export const ReviewsManagerPage: React.FC = () => {
       { ...dataset, googleSummary: sanitized },
       sanitized.verified
         ? 'Saved verified Google Business Profile rating summary.'
-        : 'Google rating badge kept hidden (no unverified Google ratings displayed).'
+        : 'Google rating badge kept hidden.'
     );
   };
 
@@ -356,14 +317,15 @@ export const ReviewsManagerPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#FF641A] transition-colors mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Homepage Reviews Section</span>
+              <span>Back to Homepage Reviews Slider</span>
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Shiftora Logistics – Customer Reviews Admin
+              Shiftora Logistics – Customer Reviews Manager
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Edit, approve, or delete review drafts. Only <strong>Approved</strong> reviews with a
-              verified customer name and actual star rating appear on the public website.
+              Edit any review title, review text, customer name, and actual 1–5 star rating, or
+              export <code className="font-mono text-xs">reviews.json</code> to update{' '}
+              <code className="font-mono text-xs">public/reviews.json</code> directly.
             </p>
           </div>
 
@@ -424,17 +386,17 @@ export const ReviewsManagerPage: React.FC = () => {
           </div>
           <div className="bg-white rounded-2xl border border-emerald-200 p-4 flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold text-emerald-700">Approved (Live on Site)</span>
-              <div className="text-2xl font-black text-emerald-700">{approvedCount}</div>
+              <span className="text-xs font-semibold text-emerald-700">Visible in Slider</span>
+              <div className="text-2xl font-black text-emerald-700">{publishedCount}</div>
             </div>
             <CheckCircle2 className="w-6 h-6 text-emerald-600" />
           </div>
-          <div className="bg-white rounded-2xl border border-amber-200 p-4 flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold text-amber-700">Sample / Pending Drafts</span>
-              <div className="text-2xl font-black text-amber-700">{draftCount}</div>
+              <span className="text-xs font-semibold text-slate-500">Hidden Drafts</span>
+              <div className="text-2xl font-black text-slate-700">{hiddenCount}</div>
             </div>
-            <Clock className="w-6 h-6 text-amber-600" />
+            <EyeOff className="w-6 h-6 text-slate-400" />
           </div>
         </div>
 
@@ -456,7 +418,7 @@ export const ReviewsManagerPage: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-slate-900">
-                  {editingId ? 'Edit Review & Approval' : 'Add New Customer Review'}
+                  {editingId ? 'Edit Review' : 'Add New Review'}
                 </h2>
                 {editingId && (
                   <button
@@ -481,31 +443,32 @@ export const ReviewsManagerPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="rev-customer-name" className="block text-xs font-bold text-slate-700 mb-1">
-                    Customer Name {form.status === 'approved' && <span className="text-[#FF641A]">*</span>}
+                  <label htmlFor="rev-category" className="block text-xs font-bold text-slate-700 mb-1">
+                    Review Title <span className="text-[#FF641A]">*</span>
                   </label>
                   <input
-                    id="rev-customer-name"
+                    id="rev-category"
                     type="text"
-                    maxLength={80}
-                    placeholder="Verified customer name"
-                    value={form.customerName}
-                    onChange={(e) => setForm({ ...form, customerName: e.target.value })}
+                    required
+                    maxLength={60}
+                    placeholder="e.g. Household Shifting"
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
                     className="w-full text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="rev-category" className="block text-xs font-bold text-slate-700 mb-1">
-                    Service / Topic Label
+                  <label htmlFor="rev-customer-name" className="block text-xs font-bold text-slate-700 mb-1">
+                    Customer Name (Optional)
                   </label>
                   <input
-                    id="rev-category"
+                    id="rev-customer-name"
                     type="text"
-                    maxLength={60}
-                    placeholder="e.g. Household Shifting"
-                    value={form.category}
-                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                    maxLength={80}
+                    placeholder="Add real customer name later"
+                    value={form.customerName}
+                    onChange={(e) => setForm({ ...form, customerName: e.target.value })}
                     className="w-full text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
                   />
                 </div>
@@ -514,9 +477,9 @@ export const ReviewsManagerPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="block text-xs font-bold text-slate-700">
-                    Actual Star Rating (1–5) {form.status === 'approved' && <span className="text-[#FF641A]">*</span>}
+                    Actual Star Rating (1–5, Optional)
                   </span>
-                  {form.rating !== null && form.status === 'draft' && (
+                  {form.rating !== null && (
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, rating: null })}
@@ -545,21 +508,21 @@ export const ReviewsManagerPage: React.FC = () => {
                     </button>
                   ))}
                   <span className="ml-2 text-xs font-bold text-slate-600">
-                    {form.rating !== null ? `${form.rating}.0 / 5` : 'Not rated yet'}
+                    {form.rating !== null ? `${form.rating}.0 / 5` : 'No rating set yet'}
                   </span>
                 </div>
               </div>
 
               <div>
                 <label htmlFor="rev-text" className="block text-xs font-bold text-slate-700 mb-1">
-                  Customer Review Text <span className="text-[#FF641A]">*</span>
+                  Review Text <span className="text-[#FF641A]">*</span>
                 </label>
                 <textarea
                   id="rev-text"
                   required
                   rows={4}
                   maxLength={500}
-                  placeholder="Enter or edit review text..."
+                  placeholder="Enter review text..."
                   value={form.reviewText}
                   onChange={(e) => setForm({ ...form, reviewText: e.target.value })}
                   className="w-full text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
@@ -569,13 +532,13 @@ export const ReviewsManagerPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="rev-location" className="block text-xs font-bold text-slate-700 mb-1">
-                    Customer Location (Optional)
+                    Location (Optional)
                   </label>
                   <input
                     id="rev-location"
                     type="text"
                     maxLength={80}
-                    placeholder="e.g. Dwarka, Delhi"
+                    placeholder="e.g. Delhi to Gurgaon"
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
                     className="w-full text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
@@ -583,7 +546,7 @@ export const ReviewsManagerPage: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="rev-status" className="block text-xs font-bold text-slate-700 mb-1">
-                    Publication Status
+                    Visibility
                   </label>
                   <select
                     id="rev-status"
@@ -591,8 +554,8 @@ export const ReviewsManagerPage: React.FC = () => {
                     onChange={(e) => setForm({ ...form, status: e.target.value as ReviewStatus })}
                     className="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
                   >
-                    <option value="draft">Draft (Hidden from Public)</option>
-                    <option value="approved">Approved (Live on Website)</option>
+                    <option value="published">Visible in Slider</option>
+                    <option value="draft">Hidden Draft</option>
                   </select>
                 </div>
               </div>
@@ -600,7 +563,7 @@ export const ReviewsManagerPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="rev-source" className="block text-xs font-bold text-slate-700 mb-1">
-                    Verified Source (Optional)
+                    Source Tag (Optional)
                   </label>
                   <select
                     id="rev-source"
@@ -608,10 +571,10 @@ export const ReviewsManagerPage: React.FC = () => {
                     onChange={(e) => setForm({ ...form, source: e.target.value as '' | ReviewSource })}
                     className="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#FF641A]"
                   >
-                    <option value="">None (No badge)</option>
-                    <option value="Direct">Direct Customer</option>
+                    <option value="">None (Recommended)</option>
+                    <option value="Direct">Direct</option>
                     <option value="WhatsApp">WhatsApp</option>
-                    <option value="Google">Verified Google Review</option>
+                    <option value="Google">Verified Google</option>
                   </select>
                 </div>
                 <div>
@@ -635,24 +598,12 @@ export const ReviewsManagerPage: React.FC = () => {
                 id="save-review-btn"
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#081426] hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer"
               >
-                {form.status === 'approved' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                ) : (
-                  <Plus className="w-4 h-4 text-[#FF641A]" />
-                )}
-                <span>
-                  {editingId
-                    ? form.status === 'approved'
-                      ? 'Save & Approve Review'
-                      : 'Update Draft Review'
-                    : form.status === 'approved'
-                    ? 'Add & Approve Review'
-                    : 'Save as Draft'}
-                </span>
+                <Plus className="w-4 h-4 text-[#FF641A]" />
+                <span>{editingId ? 'Save Changes' : 'Add Review'}</span>
               </button>
             </form>
 
-            {/* Optional Verified Google Summary Settings (Hidden until verified) */}
+            {/* Optional Verified Google Summary Settings (off by default) */}
             <form
               onSubmit={handleSaveGoogleSummary}
               className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
@@ -663,7 +614,7 @@ export const ReviewsManagerPage: React.FC = () => {
                     Verified Google Rating (Optional)
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Leave disabled unless you have a verified Google Business Profile rating.
+                    Keep disabled until you have a verified Google Business Profile rating.
                   </p>
                 </div>
                 <label className="inline-flex items-center gap-2 cursor-pointer shrink-0">
@@ -732,24 +683,24 @@ export const ReviewsManagerPage: React.FC = () => {
                 type="submit"
                 className="w-full px-4 py-2 rounded-xl border border-slate-300 hover:border-[#FF641A] bg-slate-50 hover:bg-amber-50 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
               >
-                Save Google Rating Settings
+                Save Google Settings
               </button>
             </form>
           </div>
 
-          {/* Right Column: Review List with Edit / Approve / Delete */}
+          {/* Right Column: Review List with Edit / Show-Hide / Delete */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-base font-bold text-slate-900">
-                  Manage Reviews &amp; Sample Drafts
+                  Reviews List ({dataset.reviews.length})
                 </h2>
                 <div className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
                   {(
                     [
                       ['all', `All (${dataset.reviews.length})`],
-                      ['draft', `Drafts (${draftCount})`],
-                      ['approved', `Approved (${approvedCount})`],
+                      ['published', `Visible (${publishedCount})`],
+                      ['draft', `Hidden (${hiddenCount})`],
                     ] as const
                   ).map(([tabKey, label]) => (
                     <button
@@ -768,216 +719,141 @@ export const ReviewsManagerPage: React.FC = () => {
                 </div>
               </div>
 
-              {filteredReviews.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
-                  No reviews in this filter tab.
-                </div>
-              ) : (
-                <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-                  {filteredReviews.map((rev) => {
-                    const globalIdx = dataset.reviews.findIndex((r) => r.id === rev.id);
-                    const isApproved = rev.status === 'approved';
+              <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
+                {filteredReviews.map((rev) => {
+                  const globalIdx = dataset.reviews.findIndex((r) => r.id === rev.id);
+                  const isVisible = rev.status === 'published';
 
-                    return (
-                      <div
-                        key={rev.id}
-                        className={`rounded-xl border p-4 flex flex-col gap-3 ${
-                          isApproved
-                            ? 'border-emerald-200 bg-emerald-50/35'
-                            : 'border-amber-200 bg-amber-50/30'
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div className="space-y-1 min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                                  isApproved
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-amber-100 text-amber-800'
-                                }`}
-                              >
-                                {isApproved ? (
-                                  <>
-                                    <CheckCircle2 className="w-3 h-3" />
-                                    Approved • Live
-                                  </>
-                                ) : (
-                                  <>
-                                    <Clock className="w-3 h-3" />
-                                    Sample Draft • Pending Approval
-                                  </>
-                                )}
-                              </span>
-
-                              {rev.category && (
-                                <span className="text-[11px] font-semibold text-[#FF641A] bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-md">
-                                  {rev.category}
-                                </span>
-                              )}
-
-                              {rev.rating !== null ? (
-                                <StarRating rating={rev.rating} size="sm" />
-                              ) : (
-                                <span className="text-[11px] text-slate-500 italic">
-                                  Rating pending
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="text-sm font-bold text-slate-900">
-                              {rev.customerName.trim() || (
-                                <span className="text-slate-500 font-medium italic">
-                                  Customer name pending approval
-                                </span>
-                              )}
-                              {rev.location && (
-                                <span className="text-xs font-normal text-slate-500">
-                                  {' '}
-                                  &bull; {rev.location}
-                                </span>
-                              )}
-                            </div>
-
-                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                              &ldquo;{rev.reviewText}&rdquo;
-                            </p>
-                          </div>
+                  return (
+                    <div
+                      key={rev.id}
+                      className={`rounded-xl border p-4 flex flex-col gap-3 ${
+                        isVisible
+                          ? 'border-slate-200 bg-white'
+                          : 'border-amber-200 bg-amber-50/40'
+                      }`}
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-extrabold text-[#081426]">
+                            {rev.category}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                              isVisible
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {isVisible ? 'Visible' : 'Hidden'}
+                          </span>
+                          {rev.rating !== null ? (
+                            <StarRating rating={rev.rating} size="sm" />
+                          ) : (
+                            <span className="text-[11px] text-slate-400">No rating set</span>
+                          )}
                         </div>
 
-                        {/* Action Bar: Approve/Unapprove, Edit, Reorder, Delete */}
-                        <div className="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleApproval(rev)}
-                              data-action={isApproved ? 'unapprove' : 'approve'}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                                isApproved
-                                  ? 'bg-slate-200 hover:bg-slate-300 text-slate-800'
-                                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                              }`}
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>{isApproved ? 'Move to Draft' : 'Approve'}</span>
-                            </button>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          &ldquo;{rev.reviewText}&rdquo;
+                        </p>
 
-                            <button
-                              type="button"
-                              onClick={() => handleEditReview(rev)}
-                              data-action="edit"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#FF641A] hover:text-[#FF641A] text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
-                            >
-                              <Pencil className="w-3.5 h-3.5" />
-                              <span>Edit</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteReview(rev)}
-                              data-action="delete"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span>Delete</span>
-                            </button>
-                          </div>
-
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => handleMoveReview(rev.id, -1)}
-                              disabled={globalIdx <= 0}
-                              aria-label="Move up"
-                              className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer"
-                            >
-                              <ArrowUp className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleMoveReview(rev.id, 1)}
-                              disabled={globalIdx === dataset.reviews.length - 1}
-                              aria-label="Move down"
-                              className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer"
-                            >
-                              <ArrowDown className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+                        <div className="text-xs text-slate-500">
+                          Customer:{' '}
+                          <span className="font-semibold text-slate-700">
+                            {rev.customerName.trim() || 'Not set yet (Demo content)'}
+                          </span>
+                          {rev.location && <span> &bull; {rev.location}</span>}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+
+                      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleEditReview(rev)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#FF641A] hover:text-[#FF641A] text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                            <span>Edit</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleToggleVisibility(rev)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            {isVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                            <span>{isVisible ? 'Hide' : 'Show'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteReview(rev)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleMoveReview(rev.id, -1)}
+                            disabled={globalIdx <= 0}
+                            aria-label="Move up"
+                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMoveReview(rev.id, 1)}
+                            disabled={globalIdx === dataset.reviews.length - 1}
+                            aria-label="Move down"
+                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Publishing Instructions */}
             <div className="rounded-2xl bg-[#081426] text-slate-200 p-5 text-xs space-y-2 border border-slate-800">
-              <h3 className="text-sm font-bold text-white">How Approval &amp; Publishing Work</h3>
-              <ol className="list-decimal list-inside space-y-1 text-slate-300 leading-relaxed">
+              <h3 className="text-sm font-bold text-white">Easy Future Editing Options</h3>
+              <ul className="list-disc list-inside space-y-1 text-slate-300 leading-relaxed">
                 <li>
-                  All 10 sample drafts start as <strong>Draft (Pending Approval)</strong> and are
-                  never shown to public visitors.
+                  <strong>Option 1 (Visual Admin):</strong> Edit any review here, add real customer
+                  names and 1–5 star ratings, then click <strong>Download reviews.json</strong> and
+                  replace <code className="text-amber-300 font-mono">public/reviews.json</code>.
                 </li>
                 <li>
-                  Once an actual customer approves their review, click <strong>Approve</strong> (or{' '}
-                  <strong>Edit</strong>), enter their real name and actual 1–5 star rating, and save
-                  as <strong>Approved</strong>.
+                  <strong>Option 2 (Direct Data File):</strong> Edit{' '}
+                  <code className="text-amber-300 font-mono">public/reviews.json</code> or{' '}
+                  <code className="text-amber-300 font-mono">src/config/reviewsData.ts</code>{' '}
+                  directly in the repository.
                 </li>
-                <li>
-                  Click <strong>Download reviews.json</strong> and replace{' '}
-                  <code className="text-amber-300 font-mono">public/reviews.json</code> to publish
-                  approved reviews globally.
-                </li>
-              </ol>
+              </ul>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Live Preview Area with Toggle: Admin Demo (10 Drafts) vs Public Approved-Only */}
+      {/* Live Homepage Slider Preview */}
       <div className="border-t border-slate-200 pt-8">
-        <Container className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4 text-[#FF641A]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Slider Preview
-            </span>
-          </div>
-
-          <div className="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => setPreviewMode('demo')}
-              id="preview-mode-demo-btn"
-              className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                previewMode === 'demo'
-                  ? 'bg-[#081426] text-white shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900'
-              }`}
-            >
-              Demo Slider Preview (All {dataset.reviews.length} Drafts &amp; Approved)
-            </button>
-            <button
-              type="button"
-              onClick={() => setPreviewMode('public')}
-              id="preview-mode-public-btn"
-              className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                previewMode === 'public'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900'
-              }`}
-            >
-              Public Website View (Approved Only: {approvedCount})
-            </button>
-          </div>
+        <Container className="mb-4 flex items-center gap-2">
+          <Eye className="w-4 h-4 text-[#FF641A]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Live Homepage Slider Preview ({publishedCount} Visible Cards)
+          </span>
         </Container>
 
-        <CustomerReviewsSection
-          datasetOverride={dataset}
-          hideManageLink
-          includeDrafts={previewMode === 'demo'}
-        />
+        <CustomerReviewsSection datasetOverride={dataset} hideManageLink />
       </div>
     </main>
   );

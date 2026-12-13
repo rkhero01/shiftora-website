@@ -5,9 +5,10 @@ import type {
   ReviewsDataset,
   VerifiedGoogleRatingSummary,
 } from '../types/reviews';
+import { DEFAULT_REVIEWS_DATASET } from '../config/reviewsData';
 import { getAssetUrl } from '../utils/assetUrl';
 
-export const REVIEWS_DRAFT_STORAGE_KEY = 'shiftora_reviews_draft_v2';
+export const REVIEWS_DRAFT_STORAGE_KEY = 'shiftora_reviews_draft_v3';
 
 export const EMPTY_REVIEWS_DATASET: ReviewsDataset = {
   googleSummary: {
@@ -30,19 +31,10 @@ function sanitizeNullableRating(value: unknown): 1 | 2 | 3 | 4 | 5 | null {
   return num as 1 | 2 | 3 | 4 | 5;
 }
 
-export function isEligibleForPublicDisplay(review: CustomerReview): boolean {
-  return (
-    review.status === 'approved' &&
-    review.customerName.trim().length >= 2 &&
-    review.reviewText.trim().length > 0 &&
-    review.rating !== null &&
-    review.rating >= 1 &&
-    review.rating <= 5
+export function getPublishedPublicReviews(reviews: CustomerReview[]): CustomerReview[] {
+  return reviews.filter(
+    (review) => review.status === 'published' && review.reviewText.trim().length > 0
   );
-}
-
-export function getApprovedPublicReviews(reviews: CustomerReview[]): CustomerReview[] {
-  return reviews.filter(isEligibleForPublicDisplay);
 }
 
 export function sanitizeGoogleSummary(raw: unknown): VerifiedGoogleRatingSummary {
@@ -78,7 +70,10 @@ export function sanitizeReview(raw: unknown, fallbackIndex: number): CustomerRev
   if (!reviewText) return null;
 
   const customerName = typeof obj.customerName === 'string' ? obj.customerName.trim() : '';
-  const category = typeof obj.category === 'string' ? obj.category.trim() : '';
+  const category =
+    typeof obj.category === 'string' && obj.category.trim().length > 0
+      ? obj.category.trim()
+      : `Relocation Feedback ${fallbackIndex + 1}`;
   const location = typeof obj.location === 'string' ? obj.location.trim() : '';
   const reviewDate = typeof obj.reviewDate === 'string' ? obj.reviewDate.trim() : '';
   const sourceRaw = typeof obj.source === 'string' ? obj.source.trim() : '';
@@ -87,38 +82,33 @@ export function sanitizeReview(raw: unknown, fallbackIndex: number): CustomerRev
     : undefined;
 
   const rating = sanitizeNullableRating(obj.rating);
-  const requestedStatus: ReviewStatus = obj.status === 'approved' ? 'approved' : 'draft';
-
-  // Safety guard: a review cannot be 'approved' without a real customer name and 1–5 star rating
-  const effectiveStatus: ReviewStatus =
-    requestedStatus === 'approved' && customerName.length >= 2 && rating !== null
-      ? 'approved'
-      : 'draft';
+  const status: ReviewStatus =
+    obj.status === 'published' || obj.status === 'approved' ? 'published' : 'draft';
 
   const id =
     typeof obj.id === 'string' && obj.id.trim().length > 0
       ? obj.id.trim()
-      : `rev-${fallbackIndex + 1}`;
+      : `review-${fallbackIndex + 1}`;
 
   return {
     id,
-    ...(category ? { category } : {}),
+    category,
     customerName,
     rating,
     reviewText,
     ...(location ? { location } : {}),
     ...(reviewDate ? { reviewDate } : {}),
     ...(source ? { source } : {}),
-    status: effectiveStatus,
-    ...(obj.isSampleDraft && effectiveStatus === 'draft' ? { isSampleDraft: true } : {}),
+    status,
+    ...(obj.isSampleDraft ? { isSampleDraft: true } : {}),
   };
 }
 
 export function sanitizeReviewsDataset(raw: unknown): ReviewsDataset {
   if (!raw || typeof raw !== 'object') {
     return {
-      googleSummary: { ...EMPTY_REVIEWS_DATASET.googleSummary },
-      reviews: [],
+      googleSummary: { ...DEFAULT_REVIEWS_DATASET.googleSummary },
+      reviews: [...DEFAULT_REVIEWS_DATASET.reviews],
     };
   }
   const obj = raw as Record<string, unknown>;
@@ -161,18 +151,12 @@ export async function fetchPublishedReviews(): Promise<ReviewsDataset> {
     const url = getAssetUrl('/reviews.json');
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) {
-      return {
-        googleSummary: { ...EMPTY_REVIEWS_DATASET.googleSummary },
-        reviews: [],
-      };
+      return DEFAULT_REVIEWS_DATASET;
     }
     const json = await res.json();
     return sanitizeReviewsDataset(json);
   } catch {
-    return {
-      googleSummary: { ...EMPTY_REVIEWS_DATASET.googleSummary },
-      reviews: [],
-    };
+    return DEFAULT_REVIEWS_DATASET;
   }
 }
 
