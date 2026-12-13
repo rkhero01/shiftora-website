@@ -159,7 +159,10 @@ export const PrivacyPolicyPage: React.FC = () => {
   }, []);
 
   const whatsappUrl =
-    'https://wa.me/917575096349?text=' +
+    `${siteConfig.contact.whatsappUrl}?text=` +
+    encodeURIComponent('Hi Shiftora Logistics, I have a question regarding your services and privacy policy.');
+  const secondaryWhatsappUrl =
+    `${siteConfig.contact.secondaryWhatsappUrl}?text=` +
     encodeURIComponent('Hi Shiftora Logistics, I have a question regarding your services and privacy policy.');
 
   return (
@@ -304,16 +307,21 @@ export const PrivacyPolicyPage: React.FC = () => {
                   If you have questions about how your enquiry data is handled or wish to update or remove your contact details, please contact our coordination desk directly:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                  <a
-                    href={siteConfig.contact.phoneRaw}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-[#FF641A] shrink-0" />
-                    <div>
+                  <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <Phone className="w-4 h-4 text-[#FF641A] shrink-0 mt-0.5" />
+                    <div className="space-y-1">
                       <div className="text-xs text-white/50">Phone</div>
-                      <div className="font-semibold text-white">{siteConfig.contact.phoneDisplay}</div>
+                      <div className="flex flex-wrap items-center gap-2 font-semibold text-white">
+                        <a href={siteConfig.contact.phoneRaw} className="hover:text-[#FF641A] transition-colors">
+                          {siteConfig.contact.phoneDisplay}
+                        </a>
+                        <span className="text-white/30">|</span>
+                        <a href={siteConfig.contact.secondaryPhoneRaw} className="hover:text-[#FF641A] transition-colors">
+                          {siteConfig.contact.secondaryPhoneDisplay}
+                        </a>
+                      </div>
                     </div>
-                  </a>
+                  </div>
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
                     className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
@@ -382,26 +390,42 @@ export const PrivacyPolicyPage: React.FC = () => {
               <p className="text-white/70 text-sm sm:text-base mb-8 leading-relaxed">
                 Speak with our relocation coordinators for a clear, itemised moving quotation tailored to your household, office, vehicle, or cargo requirements.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={siteConfig.contact.phoneRaw}
-                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
                 >
                   <Phone className="w-4 h-4" />
                   Call {siteConfig.contact.phoneDisplay}
                 </a>
                 <a
+                  href={siteConfig.contact.secondaryPhoneRaw}
+                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call {siteConfig.contact.secondaryPhoneDisplay}
+                </a>
+                <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Us
+                  WhatsApp {siteConfig.contact.phoneDisplay}
+                </a>
+                <a
+                  href={secondaryWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp {siteConfig.contact.secondaryPhoneDisplay}
                 </a>
                 <Link
                   to="/#get-quote"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-all duration-200"
                 >
                   Request a Quote &rarr;
                 </Link>

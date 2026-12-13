@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Phone, AlertCircle, CheckCircle2, ShieldCheck, MapPin, Truck, Loader2 } from 'lucide-react';
+import { Send, Phone, AlertCircle, CheckCircle2, ShieldCheck, MapPin, Truck, Loader2, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from '../common/Container';
 import { Button } from '../common/Button';
@@ -136,7 +136,7 @@ export const QuoteCtaSection: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2.5">
                     <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>Verified metro hubs &amp; routes</span>
+                    <span>Serving Delhi, Gurgaon, Faridabad &amp; Noida</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Truck className="w-4 h-4 text-amber-400 shrink-0" />
@@ -145,18 +145,63 @@ export const QuoteCtaSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Direct Telephone Hotline Link */}
-              <div className="mt-10 pt-6 border-t border-slate-800 relative z-10">
-                <span className="text-xs text-slate-400 block mb-1.5">Immediate assistance:</span>
-                <a
-                  href={siteConfig.contact.phoneRaw}
-                  className="inline-flex items-center gap-2 text-white font-bold text-base hover:text-amber-400 transition-colors group"
-                  id="quote-section-phone-link"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-amber-600 group-hover:bg-amber-500 flex items-center justify-center transition-colors">
-                    <Phone className="w-4 h-4 text-white" />
+              {/* Direct Telephone & WhatsApp Hotline Links + Office Address */}
+              <div className="mt-10 pt-6 border-t border-slate-800 relative z-10 space-y-3">
+                <span className="text-xs text-slate-400 block">Immediate assistance (Call or WhatsApp):</span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href={siteConfig.contact.phoneRaw}
+                      className="inline-flex items-center gap-2 text-white font-bold text-sm sm:text-base hover:text-amber-400 transition-colors group"
+                      id="quote-section-phone-link"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-amber-600 group-hover:bg-amber-500 flex items-center justify-center transition-colors">
+                        <Phone className="w-3.5 h-3.5 text-white" />
+                      </div>
+                      <span>{siteConfig.contact.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={siteConfig.contact.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/40 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
                   </div>
-                  <span>{siteConfig.contact.phoneDisplay}</span>
+
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href={siteConfig.contact.secondaryPhoneRaw}
+                      className="inline-flex items-center gap-2 text-white font-bold text-sm sm:text-base hover:text-amber-400 transition-colors group"
+                      id="quote-section-phone-link-secondary"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-amber-600 group-hover:bg-amber-500 flex items-center justify-center transition-colors">
+                        <Phone className="w-3.5 h-3.5 text-white" />
+                      </div>
+                      <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                    </a>
+                    <a
+                      href={siteConfig.contact.secondaryWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/40 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.addressSummary)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pt-3 border-t border-slate-800/80 flex items-start gap-2 text-[11px] text-slate-300 hover:text-amber-400 transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <span>{siteConfig.contact.addressSummary}</span>
                 </a>
               </div>
             </div>
@@ -244,6 +289,10 @@ export const QuoteCtaSection: React.FC = () => {
                           If the problem persists, please call our hotline directly at{' '}
                           <a href={siteConfig.contact.phoneRaw} className="font-bold underline">
                             {siteConfig.contact.phoneDisplay}
+                          </a>{' '}
+                          or{' '}
+                          <a href={siteConfig.contact.secondaryPhoneRaw} className="font-bold underline">
+                            {siteConfig.contact.secondaryPhoneDisplay}
                           </a>.
                         </p>
                       </div>

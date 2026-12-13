@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Phone, ShieldCheck, CheckCircle2, Clock, MapPin, Layers } from 'lucide-react';
+import { ArrowRight, Phone, ShieldCheck, CheckCircle2, Clock, MapPin, Layers, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from '../common/Container';
 import { Button } from '../common/Button';
@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
               <Button
                 href="#get-quote"
                 variant="primary"
@@ -99,6 +99,41 @@ export const HeroSection: React.FC = () => {
               >
                 Call: {siteConfig.contact.phoneDisplay}
               </Button>
+
+              <Button
+                href={siteConfig.contact.secondaryPhoneRaw}
+                variant="white"
+                size="lg"
+                icon={<Phone className="w-4 h-4 text-[#FF641A]" />}
+                iconPosition="left"
+                id="hero-secondary-call-cta-2"
+              >
+                Call: {siteConfig.contact.secondaryPhoneDisplay}
+              </Button>
+            </div>
+
+            {/* Direct WhatsApp Quick Links */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm">
+              <a
+                href={siteConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/35 text-emerald-200 font-semibold transition-colors"
+                id="hero-whatsapp-primary"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <span>WhatsApp: {siteConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={siteConfig.contact.secondaryWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/35 text-emerald-200 font-semibold transition-colors"
+                id="hero-whatsapp-secondary"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <span>WhatsApp: {siteConfig.contact.secondaryPhoneDisplay}</span>
+              </a>
             </div>
 
             {/* Key Highlights */}
@@ -142,13 +177,13 @@ export const HeroSection: React.FC = () => {
 
               {/* Card Info Strip */}
               <div className="p-5 bg-[#081426]/90 border-t border-white/10 space-y-3">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-white/75 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF641A]" />
-                    PAN India &amp; International
+                    <MapPin className="w-3.5 h-3.5 text-[#FF641A] shrink-0" />
+                    Delhi &bull; Gurgaon &bull; Faridabad &bull; Noida
                   </span>
                   <span className="text-white/75 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#FF641A]" />
+                    <Clock className="w-3.5 h-3.5 text-[#FF641A] shrink-0" />
                     {siteConfig.contact.operatingHours}
                   </span>
                 </div>

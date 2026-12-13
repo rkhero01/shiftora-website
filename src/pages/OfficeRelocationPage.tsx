@@ -19,8 +19,8 @@ export const OfficeRelocationPage: React.FC = () => {
       subheading="From agile startups to multi-story headquarters, Shiftora Logistics executes structured office relocations covering ergonomic furniture, conference audio-visual systems, pantry hardware, and departmental inventories."
       heroImage="/images/stacked-freight-boxes.jpg"
       heroImageAlt="Labeled shipment cartons organized for office relocation transport"
-      galleryImage="/images/container-shipment-boxes.jpg"
-      galleryImageAlt="Shiftora Logistics shipping container loaded with secure office cartons and equipment"
+      galleryImage="/images/shiftora-appliance-electronic-packing.jpg"
+      galleryImageAlt="Office equipment, appliances, and cartons wrapped in multi-layer protective packaging by Shiftora Logistics"
       whatsappMessage="Hi Shiftora Logistics, I would like to get a quote for Office Relocation."
       highlights={[
         'Floor-plan mapping with color-coded desk assignment labels',

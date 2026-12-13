@@ -19,8 +19,8 @@ export const CorporateShiftingServicePage: React.FC = () => {
       subheading="Engineered corporate moves designed to transfer executive cabins, conference infrastructure, sensitive records, workstations, and server racks with flexible weekend and after-hours schedules."
       heroImage="/images/organized-shipping-cartons.jpg"
       heroImageAlt="Organized shipping cartons secured for a coordinated corporate shipment"
-      galleryImage="/images/warehouse-carton-shipment.jpg"
-      galleryImageAlt="Corporate relocation assets organized in Shiftora Logistics storage warehouse"
+      galleryImage="/images/shiftora-multi-layer-packing-setup.jpg"
+      galleryImageAlt="Wrapped commercial cabinets, furniture units, and equipment prepared for corporate shifting by Shiftora Logistics"
       whatsappMessage="Hi Shiftora Logistics, I would like to get a free corporate shifting quote for our company."
       highlights={[
         'Weekend & overnight moving slots to prevent operational downtime',

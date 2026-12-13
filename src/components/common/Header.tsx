@@ -6,6 +6,8 @@ import {
   X,
   ShieldCheck,
   ChevronDown,
+  MessageCircle,
+  MapPin,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from './Container';
@@ -69,20 +71,21 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
       {/* Top Contact Bar */}
       <div className="bg-slate-950 text-slate-300 text-xs py-2 border-b border-slate-800">
-        <Container className="flex items-center justify-between">
+        <Container className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-            <span className="hidden sm:inline text-slate-300">
-              Licensed &amp; Professional Relocation Services
+            <span className="hidden lg:inline text-slate-300">
+              Serving Delhi, Gurgaon, Faridabad &amp; Noida
             </span>
-            <span className="sm:hidden text-slate-300">
-              Professional Relocations
+            <span className="lg:hidden text-slate-300">
+              Delhi NCR Packers &amp; Movers
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
-            <span className="hidden md:inline text-slate-400">
-              Hours: {siteConfig.contact.operatingHours}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
+            <span className="hidden xl:inline-flex items-center gap-1.5 text-slate-400">
+              <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Dwarka, Sector 24, Delhi – 110077</span>
             </span>
             <a
               href={siteConfig.contact.phoneRaw}
@@ -91,6 +94,15 @@ export const Header: React.FC = () => {
             >
               <Phone className="w-3.5 h-3.5 text-amber-400" />
               <span>{siteConfig.contact.phoneDisplay}</span>
+            </a>
+            <span className="text-slate-600">|</span>
+            <a
+              href={siteConfig.contact.secondaryPhoneRaw}
+              className="inline-flex items-center gap-1.5 text-white hover:text-amber-400 transition-colors font-semibold"
+              id="topbar-call-link-secondary"
+            >
+              <Phone className="w-3.5 h-3.5 text-amber-400" />
+              <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
             </a>
           </div>
         </Container>
@@ -305,18 +317,54 @@ export const Header: React.FC = () => {
             )}
           </nav>
 
-          <div className="pt-4 flex flex-col gap-3">
-            <Button
-              href={siteConfig.contact.phoneRaw}
-              variant="outline"
-              fullWidth
-              size="md"
-              icon={<Phone className="w-4 h-4 text-amber-600" />}
-              iconPosition="left"
-              id="mobile-drawer-call-btn"
-            >
-              Call: {siteConfig.contact.phoneDisplay}
-            </Button>
+          <div className="pt-4 flex flex-col gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                href={siteConfig.contact.phoneRaw}
+                variant="outline"
+                fullWidth
+                size="sm"
+                icon={<Phone className="w-3.5 h-3.5 text-amber-600" />}
+                iconPosition="left"
+                id="mobile-drawer-call-btn"
+              >
+                {siteConfig.contact.phoneDisplay}
+              </Button>
+              <Button
+                href={siteConfig.contact.secondaryPhoneRaw}
+                variant="outline"
+                fullWidth
+                size="sm"
+                icon={<Phone className="w-3.5 h-3.5 text-amber-600" />}
+                iconPosition="left"
+                id="mobile-drawer-call-btn-secondary"
+              >
+                {siteConfig.contact.secondaryPhoneDisplay}
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={siteConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                id="mobile-drawer-wa-btn-primary"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WA: {siteConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={siteConfig.contact.secondaryWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                id="mobile-drawer-wa-btn-secondary"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WA: {siteConfig.contact.secondaryPhoneDisplay}</span>
+              </a>
+            </div>
 
             <Button
               href="/#get-quote"
@@ -329,6 +377,11 @@ export const Header: React.FC = () => {
             >
               Get a Free Quote
             </Button>
+
+            <p className="text-[11px] text-slate-500 flex items-start gap-1.5 pt-1">
+              <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+              <span>{siteConfig.contact.addressSummary}</span>
+            </p>
           </div>
         </div>
       )}

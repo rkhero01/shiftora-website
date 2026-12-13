@@ -17,10 +17,10 @@ export const ResidentialRelocationPage: React.FC = () => {
       heading="Safe, Reliable & Stress-Free"
       headingAccent="Home Relocation"
       subheading="Experience a seamless household move with multi-layer bubble and corrugated packing, trained loading crew, secure transit vehicles, and systematic room-wise placement at your new residence."
-      heroImage="/images/packed-freight-cartons.jpg"
-      heroImageAlt="Protected cartons prepared for a residential relocation shipment"
-      galleryImage="/images/loaded-moving-truck.jpg"
-      galleryImageAlt="Shiftora Logistics transport truck loaded with cartons ready for dispatch"
+      heroImage="/images/shiftora-household-furniture-wrapping.jpg"
+      heroImageAlt="Household furniture wrapped in multi-layer protective red stretch film and corrugated sheets by Shiftora Logistics"
+      galleryImage="/images/shiftora-packing-red-stretch-wrap.jpg"
+      galleryImageAlt="Household stools and cartons tightly packed in red protective stretch wrap for safe home shifting by Shiftora Logistics"
       whatsappMessage="Hi Shiftora Logistics, I would like to get a free quote for Residential Relocation."
       highlights={[
         'Multi-layer bubble & corrugated cushioning',

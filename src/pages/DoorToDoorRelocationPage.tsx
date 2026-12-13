@@ -19,8 +19,8 @@ export const DoorToDoorRelocationPage: React.FC = () => {
       subheading="From carefully packing the very first glass at your origin home to placing every couch and wardrobe at your destination, Shiftora Logistics manages every single step with zero third-party handoffs."
       heroImage="/images/loaded-moving-truck.jpg"
       heroImageAlt="Shiftora Logistics transport truck loaded with goods for direct door-to-door delivery"
-      galleryImage="/images/truck-loaded-with-cartons.jpg"
-      galleryImageAlt="Transport truck with cartons and furniture secured for nationwide transit"
+      galleryImage="/images/shiftora-wardrobe-bubble-cardboard-packing.jpg"
+      galleryImageAlt="Tall wooden wardrobes and glass cabinets wrapped with bubble wrap, corrugated cardboard, and stretch film by Shiftora Logistics"
       whatsappMessage="Hi Shiftora Logistics, I would like to get a quote for Door-to-Door Relocation."
       highlights={[
         'Hands-off moving experience — zero packing or heavy lifting required',

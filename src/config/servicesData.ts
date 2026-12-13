@@ -159,7 +159,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     features: ['Direct interstate freight routes', 'Pre-transit inventory audit', 'Transit checkpoint updates'],
     heroTagline: 'Dependable Interstate Relocation Connecting Key Metropolitan Corridors',
     overview: [
-      'Intercity relocations demand specialized long-distance road logistics. Shiftora Logistics coordinates scheduled long-haul moves connecting our 8 verified metro hubs across India, including Mumbai, Bengaluru, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, and Ahmedabad.',
+      'Intercity and NCR relocations demand specialized road logistics. Shiftora Logistics coordinates scheduled moves across Delhi, Gurgaon, Faridabad, and Noida as well as connected intercity corridors.',
       'Unlike piecemeal freight transport, our domestic moving service is organized around dedicated containerized trucks, reinforced protective packaging for highway vibration, and scheduled delivery commitments.',
       'Your assigned move coordinator monitors transit milestones and communicates departure, toll corridor progress, and estimated delivery dates so you can plan your family travel with confidence.',
     ],
@@ -207,7 +207,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         question: 'Which cities does Shiftora Logistics cover for domestic intercity moves?',
         answer:
-          'We operate scheduled transit corridors between our 8 confirmed metropolitan hubs: Mumbai, Bengaluru, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, and Ahmedabad. If you require a move between unlisted hubs, contact our desk to check operational feasibility.',
+          'We actively serve Delhi, Gurgaon, Faridabad, and Noida for local and NCR relocations, along with intercity transit routes on request. Contact our desk to check schedule availability for your origin and destination.',
       },
       {
         question: 'How long does an intercity move typically take?',

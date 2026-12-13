@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, CheckCircle2, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { Container } from '../common/Container';
 
@@ -10,14 +10,14 @@ export const ServiceAreasSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold uppercase tracking-wider mb-3">
-            Confirmed Service Network
+            Our Service Locations
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Metropolitan Hubs &amp; Intercity Corridors
+            Serving Delhi, Gurgaon, Faridabad &amp; Noida
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Shiftora Logistics operates within verified regional hubs and intercity corridors connecting these
-            major commercial destinations.
+            Shiftora Logistics provides dedicated local and intercity packing, household shifting,
+            and commercial relocation services across Delhi, Gurgaon, Faridabad, and Noida.
           </p>
         </div>
 
@@ -62,14 +62,34 @@ export const ServiceAreasSection: React.FC = () => {
             </p>
           </div>
 
-          <a
-            href={siteConfig.contact.phoneRaw}
-            className="inline-flex items-center gap-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-colors shrink-0"
-            id="service-areas-call-check"
-          >
-            <Phone className="w-4 h-4" />
-            <span>Call {siteConfig.contact.phoneDisplay}</span>
-          </a>
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 shrink-0">
+            <a
+              href={siteConfig.contact.phoneRaw}
+              className="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md transition-colors"
+              id="service-areas-call-check"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call {siteConfig.contact.phoneDisplay}</span>
+            </a>
+            <a
+              href={siteConfig.contact.secondaryPhoneRaw}
+              className="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md transition-colors"
+              id="service-areas-call-check-secondary"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call {siteConfig.contact.secondaryPhoneDisplay}</span>
+            </a>
+            <a
+              href={siteConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md transition-colors"
+              id="service-areas-whatsapp-check"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
       </Container>
     </section>

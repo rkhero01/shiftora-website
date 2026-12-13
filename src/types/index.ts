@@ -7,6 +7,10 @@ export interface NavItem {
 export interface BusinessContact {
   phoneDisplay: string;
   phoneRaw: string;
+  secondaryPhoneDisplay: string;
+  secondaryPhoneRaw: string;
+  whatsappUrl: string;
+  secondaryWhatsappUrl: string;
   email: string;
   operatingHours: string;
   addressSummary: string;

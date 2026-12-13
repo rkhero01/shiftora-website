@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
               ))}
             </div>
             <p className="mt-4 text-xs text-slate-400">
-              Inter-city relocation routes available across major transport corridors.
+              Dedicated household &amp; commercial relocation services available across Delhi, Gurgaon, Faridabad, and Noida.
             </p>
           </div>
 
@@ -72,15 +72,48 @@ export const Footer: React.FC = () => {
               Direct Contact
             </h3>
             <div className="space-y-3 text-sm">
-              <div className="flex space-x-4 items-start">
-                <a href={siteConfig.contact.phoneRaw} className="flex items-center gap-3 text-slate-300 hover:text-amber-400 transition-colors group" id="footer-call-link">
-                  <Phone className="w-4 h-4 text-amber-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                  <span className="font-medium text-white">{siteConfig.contact.phoneDisplay}</span>
-                </a>
-                <a href="https://wa.me/917575096349" className="flex items-center gap-3 text-slate-300 hover:text-amber-400 transition-colors group">
-                  <MessageCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                  <span className="font-medium text-white">WhatsApp</span>
-                </a>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={siteConfig.contact.phoneRaw}
+                    className="flex items-center gap-2.5 text-slate-300 hover:text-amber-400 transition-colors group"
+                    id="footer-call-link"
+                  >
+                    <Phone className="w-4 h-4 text-amber-500 shrink-0 group-hover:scale-110 transition-transform" />
+                    <span className="font-medium text-white">{siteConfig.contact.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-600/35 transition-colors"
+                    id="footer-whatsapp-link-primary"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={siteConfig.contact.secondaryPhoneRaw}
+                    className="flex items-center gap-2.5 text-slate-300 hover:text-amber-400 transition-colors group"
+                    id="footer-call-link-secondary"
+                  >
+                    <Phone className="w-4 h-4 text-amber-500 shrink-0 group-hover:scale-110 transition-transform" />
+                    <span className="font-medium text-white">{siteConfig.contact.secondaryPhoneDisplay}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.secondaryWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-600/35 transition-colors"
+                    id="footer-whatsapp-link-secondary"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
 
               <a

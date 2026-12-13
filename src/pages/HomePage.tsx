@@ -13,13 +13,13 @@ export const HomePage: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = 'Shiftora Logistics | Professional Packers & Movers Relocation Services';
+    document.title = 'Shiftora Logistics | Packers & Movers in Delhi, Gurgaon, Faridabad & Noida';
     if (typeof document.querySelector === 'function') {
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Shiftora Logistics provides reliable, stress-free household relocation, corporate office shifting, and vehicle transport services with transparent pricing and standardized 4-layer packaging.'
+          'Shiftora Logistics provides reliable household relocation, corporate office shifting, vehicle transport, and multi-layer packing services across Delhi, Gurgaon, Faridabad, and Noida.'
         );
       }
     }

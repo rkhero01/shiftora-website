@@ -67,7 +67,9 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
   }, [pageTitle]);
 
   const whatsappUrl =
-    'https://wa.me/917575096349?text=' + encodeURIComponent(whatsappMessage);
+    `${siteConfig.contact.whatsappUrl}?text=` + encodeURIComponent(whatsappMessage);
+  const secondaryWhatsappUrl =
+    `${siteConfig.contact.secondaryWhatsappUrl}?text=` + encodeURIComponent(whatsappMessage);
 
   return (
     <main className="flex-1 bg-[#081426] text-white">
@@ -118,10 +120,10 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             </ul>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <a
                 href="#get-quote"
-                className="inline-flex items-center justify-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-base px-7 py-3.5 rounded-lg shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF641A] focus:ring-offset-2 focus:ring-offset-[#081426]"
+                className="inline-flex items-center justify-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF641A] focus:ring-offset-2 focus:ring-offset-[#081426]"
                 id="service-hero-quote-cta"
               >
                 Get a Free Quote
@@ -129,11 +131,19 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
               </a>
               <a
                 href={siteConfig.contact.phoneRaw}
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 border border-white/20 text-white font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/40"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 border border-white/20 text-white font-semibold text-base px-6 py-3.5 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/40"
                 id="service-hero-call-cta"
               >
                 <Phone className="w-4 h-4 text-[#FF641A]" />
                 {siteConfig.contact.phoneDisplay}
+              </a>
+              <a
+                href={siteConfig.contact.secondaryPhoneRaw}
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 border border-white/20 text-white font-semibold text-base px-6 py-3.5 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/40"
+                id="service-hero-call-cta-secondary"
+              >
+                <Phone className="w-4 h-4 text-[#FF641A]" />
+                {siteConfig.contact.secondaryPhoneDisplay}
               </a>
             </div>
           </div>
@@ -198,11 +208,11 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
       {galleryImage && (
         <section className="py-16 border-b border-white/8">
           <Container>
-            <figure className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+            <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#050b16] shadow-2xl flex items-center justify-center p-2">
               <img
                 src={getAssetUrl(galleryImage)}
                 alt={galleryImageAlt ?? ''}
-                className="w-full max-h-[480px] object-cover object-center"
+                className="max-w-full max-h-[520px] w-auto h-auto object-contain rounded-xl"
                 loading="lazy"
                 decoding="async"
               />
@@ -278,32 +288,58 @@ export const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
                 Ready to Move with <span className="text-[#FF641A]">Shiftora Logistics</span>?
               </h2>
-              <p className="text-white/60 text-base mb-10 max-w-xl mx-auto leading-relaxed">
-                Get a transparent, no-obligation quote. Our team will call you within 30 minutes.
-                Phone: <a href={siteConfig.contact.phoneRaw} className="text-[#FF641A] font-semibold hover:underline">{siteConfig.contact.phoneDisplay}</a>
+              <p className="text-white/60 text-base mb-8 max-w-2xl mx-auto leading-relaxed">
+                Get a transparent, no-obligation quote across Delhi, Gurgaon, Faridabad &amp; Noida.
+                Call{' '}
+                <a href={siteConfig.contact.phoneRaw} className="text-[#FF641A] font-semibold hover:underline">
+                  {siteConfig.contact.phoneDisplay}
+                </a>{' '}
+                or{' '}
+                <a href={siteConfig.contact.secondaryPhoneRaw} className="text-[#FF641A] font-semibold hover:underline">
+                  {siteConfig.contact.secondaryPhoneDisplay}
+                </a>
+                .
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={siteConfig.contact.phoneRaw}
-                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-base px-8 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
                   id="service-cta-call-btn"
                 >
                   <Phone className="w-4 h-4" />
-                  Call Now: {siteConfig.contact.phoneDisplay}
+                  Call: {siteConfig.contact.phoneDisplay}
+                </a>
+                <a
+                  href={siteConfig.contact.secondaryPhoneRaw}
+                  className="inline-flex items-center gap-2 bg-[#FF641A] hover:bg-orange-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  id="service-cta-call-btn-secondary"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call: {siteConfig.contact.secondaryPhoneDisplay}
                 </a>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-base px-8 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
                   id="service-cta-whatsapp-btn"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Us
+                  WhatsApp {siteConfig.contact.phoneDisplay}
+                </a>
+                <a
+                  href={secondaryWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg transition-all duration-200"
+                  id="service-cta-whatsapp-btn-secondary"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp {siteConfig.contact.secondaryPhoneDisplay}
                 </a>
                 <Link
                   to="/#get-quote"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-all duration-200"
                   id="service-cta-quote-form-btn"
                 >
                   Online Quote Form &rarr;

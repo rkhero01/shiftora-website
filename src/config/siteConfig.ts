@@ -8,22 +8,22 @@ export const siteConfig: SiteConfig = {
     'Shiftora Logistics provides dependable home and office relocation, careful multi-layer packing, transparent pricing, and planned transit coordination.',
   
   contact: {
-    phoneDisplay: '7575096349',
-    phoneRaw: 'tel:+917575096349',
+    phoneDisplay: '8368743974',
+    phoneRaw: 'tel:+918368743974',
+    secondaryPhoneDisplay: '7428614678',
+    secondaryPhoneRaw: 'tel:+917428614678',
+    whatsappUrl: 'https://wa.me/918368743974',
+    secondaryWhatsappUrl: 'https://wa.me/917428614678',
     email: 'contact@toter.in',
     operatingHours: 'Mon - Sun: 7:00 AM - 9:00 PM',
-    addressSummary: 'Bharthal - Dada Mota Mandir, Dwarka Sector-26, Dwarka, New Delhi 110077',
+    addressSummary: 'Near Shiv Mandir, Main Chauk, Dhul Siras, Dwarka, Sector 24, Delhi – 110077',
   },
 
   serviceAreas: [
-    { name: 'Mumbai', stateOrRegion: 'Maharashtra', popular: true },
-    { name: 'Bengaluru', stateOrRegion: 'Karnataka', popular: true },
-    { name: 'Delhi NCR', stateOrRegion: 'National Capital Region', popular: true },
-    { name: 'Hyderabad', stateOrRegion: 'Telangana', popular: true },
-    { name: 'Pune', stateOrRegion: 'Maharashtra', popular: true },
-    { name: 'Chennai', stateOrRegion: 'Tamil Nadu', popular: true },
-    { name: 'Kolkata', stateOrRegion: 'West Bengal' },
-    { name: 'Ahmedabad', stateOrRegion: 'Gujarat' },
+    { name: 'Delhi', stateOrRegion: 'National Capital Territory of Delhi', popular: true },
+    { name: 'Gurgaon', stateOrRegion: 'Haryana (Delhi NCR)', popular: true },
+    { name: 'Faridabad', stateOrRegion: 'Haryana (Delhi NCR)', popular: true },
+    { name: 'Noida', stateOrRegion: 'Uttar Pradesh (Delhi NCR)', popular: true },
   ],
 
   services: [
